@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Man Dashboard — VillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="VillBridge Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#1B4332" />
+            <path d="M7 23C10.5 16.5 15 14 18 14C21 14 25.5 16.5 29 23" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M11 23V18.5M18 23V14M25 23V18.5" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" />
+            <path d="M6 25.5H30" stroke="#95D5B2" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="vb-title" id="vbTitle" aria-label="VillBridge">VillBridge</strong>
+          <small id="brandServiceTicker" class="vb-ticker">Service Man Dashboard</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="provider-register.html" class="btn btn-outline btn-sm">New Registration</a>
+        <button type="button" class="btn btn-outline btn-sm" id="providerLogoutBtn" hidden>Logout</button>
+        <a href="index.html" class="btn btn-primary btn-sm">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Service Man ID + Password Login Gate -->
+  <main class="page-shell login-portrait-shell" id="providerAuthGate">
+    <section class="page-card login-portrait-card">
+      <div class="portrait-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+      </div>
+      <span class="section-eyebrow">Protected Provider Access</span>
+      <h1>Service Man Login</h1>
+      <p class="page-sub">Only verified service men can access their dashboard using their specific Provider ID and password.</p>
+
+      <form id="providerLoginForm" novalidate>
+        <div class="form-group">
+          <label for="spLoginId">Service Man ID or Registered Mobile</label>
+          <input type="text" id="spLoginId" placeholder="e.g., GSP-1012 or 9826011223" required />
+        </div>
+
+        <div class="form-group">
+          <label for="spLoginPassword">Password / PIN</label>
+          <input type="password" id="spLoginPassword" placeholder="Enter your password" required />
+        </div>
+
+        <p class="form-error" id="spLoginError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Access My Dashboard</button>
+      </form>
+
+      <p class="auth-switch-note">
+        Demo IDs: <strong>GSP-1012</strong> (Tractor) or <strong>GSP-1104</strong> (Electrician) • Password: <strong>1234</strong>
+      </p>
+      <p class="auth-switch-note">
+        Not registered yet? <a href="provider-register.html" class="link-btn">Register as Service Man</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Authenticated Service Man Dashboard -->
+  <main class="container dashboard-shell" id="dashboardWorkspace" hidden>
+    <section class="dash-glass-card dash-selector-bar">
+      <div class="dash-selector-info">
+        <span class="section-eyebrow">Verified Provider Workspace</span>
+        <h1>Welcome, <span id="dashWelcomeName">Service Man</span></h1>
+        <p class="page-sub">Manage your incoming customer booking requests and availability in real time.</p>
+      </div>
+
+      <div class="dash-selector-controls">
+        <button type="button" class="btn btn-outline btn-sm" id="toggleDutyBtn">Status: Available</button>
+      </div>
+    </section>
+
+    <section class="dash-overview-grid">
+      <article class="dash-glass-card dash-profile-card">
+        <div class="dash-profile-top">
+          <div class="dash-profile-identity">
+            <div class="avatar-preview" id="dpAvatar">S</div>
+            <div>
+              <span class="availability-badge" id="dpServiceBadge">Service</span>
+              <h2 id="dpName">Provider Name</h2>
+              <p class="dp-id" id="dpId">GSP-0000</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="editProfileBtn">✏️ Edit Profile</button>
+        </div>
+
+        <!-- View Mode -->
+        <div id="profileViewMode">
+          <div class="dp-meta-grid">
+            <div><small>Mobile</small><strong id="dpPhone">-</strong></div>
+            <div><small>Email</small><strong id="dpEmail">-</strong></div>
+            <div><small>Experience</small><strong id="dpExperience">-</strong></div>
+            <div><small>Starting Rate</small><strong id="dpRate">-</strong></div>
+            <div><small>Coverage Area</small><strong id="dpArea">-</strong></div>
+            <div><small>Availability</small><strong id="dpAvailability">-</strong></div>
+          </div>
+          <div class="dp-equipment">
+            <small>Equipment / Skill</small>
+            <strong id="dpEquipment">-</strong>
+          </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <form id="profileEditForm" hidden novalidate>
+          <div class="avatar-upload-row">
+            <div class="avatar-preview" id="editSmAvatarPreview">S</div>
+            <div class="avatar-upload-controls">
+              <label class="file-upload-label">
+                📷 Upload Photo
+                <input type="file" id="editSmPhotoInput" accept="image/*" />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="removeSmPhotoBtn">Remove</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input type="text" id="editName" required />
+            </div>
+            <div class="form-group">
+              <label for="editPhone">Mobile Number</label>
+              <input type="tel" id="editPhone" maxlength="10" inputmode="numeric" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editEmail">Email Address</label>
+              <input type="email" id="editEmail" required />
+            </div>
+            <div class="form-group">
+              <label for="editService">Primary Service</label>
+              <select id="editService">
+                <option value="Tractor Rental">Tractor Rental</option>
+                <option value="Electrician">Electrician</option>
+                <option value="Plumber">Plumber</option>
+                <option value="Mechanic">Mechanic</option>
+                <option value="Water Tanker">Water Tanker</option>
+                <option value="Agricultural Equipment">Agricultural Equipment</option>
+                <option value="Carpenter">Carpenter</option>
+                <option value="Mason">Mason</option>
+                <option value="Borewell">Borewell</option>
+                <option value="Painter">Painter</option>
+                <option value="Goods Transport">Goods Transport</option>
+                <option value="Drone Spray">Drone Spray</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editExperience">Experience (Years)</label>
+              <input type="number" id="editExperience" min="0" max="60" required />
+            </div>
+            <div class="form-group">
+              <label for="editRate">Starting Rate</label>
+              <input type="text" id="editRate" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editArea">Coverage Area</label>
+              <input type="text" id="editArea" required />
+            </div>
+            <div class="form-group">
+              <label for="editAvailability">Availability</label>
+              <select id="editAvailability">
+                <option value="Full Day (6 AM – 8 PM)">Full Day (6 AM – 8 PM)</option>
+                <option value="24/7 Urgent Calls">24/7 Urgent Calls</option>
+                <option value="Morning & Afternoon">Morning &amp; Afternoon</option>
+                <option value="Busy">Busy</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editEquipment">Equipment / Skill Details</label>
+            <input type="text" id="editEquipment" required />
+          </div>
+
+          <div class="password-change-box">
+            <div class="password-change-header">
+              <div>
+                <strong>🔒 Password &amp; Security</strong>
+                <small>Update your dashboard password or PIN</small>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleSmPasswordBtn" aria-expanded="false">Change Password</button>
+            </div>
+
+            <div class="password-change-fields" id="smPasswordChangeFields" hidden>
+              <div class="form-group">
+                <label for="editCurrentPassword">Current Password / PIN</label>
+                <input type="password" id="editCurrentPassword" placeholder="Enter current password" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="editPassword">New Password / PIN</label>
+                  <input type="password" id="editPassword" placeholder="Min. 4 characters" minlength="4" />
+                  <small class="field-hint" id="editSmPassHint"></small>
+                </div>
+                <div class="form-group">
+                  <label for="editConfirmPassword">Confirm New Password</label>
+                  <input type="password" id="editConfirmPassword" placeholder="Re-enter new password" minlength="4" />
+                  <small class="field-hint" id="editSmConfirmHint"></small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="editProfileError" role="alert" hidden></p>
+          <div class="form-row">
+            <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelEditProfileBtn">Cancel</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="dash-glass-card dash-stats-card">
+        <h3>Booking Request Summary</h3>
+        <div class="dash-kpi-grid">
+          <div class="kpi-box">
+            <strong id="kpiTotal">0</strong>
+            <span>Total Requests</span>
+          </div>
+          <div class="kpi-box kpi-amber">
+            <strong id="kpiPending">0</strong>
+            <span>Pending</span>
+          </div>
+          <div class="kpi-box kpi-green">
+            <strong id="kpiAccepted">0</strong>
+            <span>Accepted</span>
+          </div>
+          <div class="kpi-box kpi-blue">
+            <strong id="kpiCompleted">0</strong>
+            <span>Completed</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dash-glass-card dash-requests-section">
+      <div class="dash-requests-header">
+        <div>
+          <h3>Incoming Booking Requests</h3>
+          <p class="page-sub">Requests assigned to your ID or matching your service category.</p>
+        </div>
+
+        <div class="filter-chips" role="tablist" aria-label="Filter booking requests">
+          <button type="button" class="chip active" data-req-filter="all">All</button>
+          <button type="button" class="chip" data-req-filter="pending">Pending</button>
+          <button type="button" class="chip" data-req-filter="accepted">Accepted</button>
+          <button type="button" class="chip" data-req-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <div class="dash-requests-list" id="requestsList"></div>
+
+      <div class="bookings-empty" id="requestsEmpty" hidden>
+        <p>No booking requests found for this filter yet.</p>
+        <a href="index.html#services" class="btn btn-primary btn-sm">Open Service Booking Page</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="login-intro-overlay" id="loginIntroOverlay" hidden>
+    <div class="intro-card">
+      <div class="intro-ring-wrap" aria-hidden="true">
+        <span class="intro-ring"></span>
+        <span class="intro-ring intro-ring-2"></span>
+        <div class="intro-emblem">✓</div>
+      </div>
+      <span class="section-eyebrow">Provider Workspace</span>
+      <h2 id="introGreetingTitle">Welcome!</h2>
+      <p id="introGreetingSub">Loading your booking requests...</p>
+      <div class="intro-progress" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="skipIntroBtn">Continue</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="vb-title.js"></script>
+  <script>
+    const PROVIDERS_KEY = "villbridge_providers";
+    const BOOKINGS_KEY = "villbridge_bookings";
+    const CURRENT_PROVIDER_KEY = "villbridge_current_provider_obj";
+    const DEFAULT_PROVIDERS = [
+      { providerId: "GSP-1012", name: "Rambabu Patel", phone: "9826011223", email: "rambabu.patel@villbridge.in", service: "Tractor Rental", experience: "8", area: "Ramgarh & 15 km radius", rate: "₹600/hr", availability: "Full Day (6 AM – 8 PM)", equipment: "45 HP Mahindra Tractor + Rotavator" },
+      { providerId: "GSP-1045", name: "Mahendra Singh", phone: "9755123409", email: "mahendra.singh@villbridge.in", service: "Tractor Rental", experience: "5", area: "Sitapur Block", rate: "₹550/hr", availability: "Morning & Afternoon", equipment: "50 HP Swaraj Tractor + Trolley" },
+      { providerId: "GSP-1104", name: "Vikram Verma", phone: "9893044556", email: "vikram.verma@villbridge.in", service: "Electrician", experience: "7", area: "Ramgarh & nearby 10 km", rate: "₹250/visit", availability: "24/7 Urgent Calls", equipment: "Submersible Pump Starter & House Wiring" },
+      { providerId: "GSP-1128", name: "Anil Kumar", phone: "9617822334", email: "anil.kumar@villbridge.in", service: "Electrician", experience: "4", area: "Kishanpur Panchayat", rate: "₹250/visit", availability: "Full Day (6 AM – 8 PM)", equipment: "Inverter, Solar & MCB Panel Specialist" },
+      { providerId: "GSP-1209", name: "Dinesh Sahu", phone: "9425166778", email: "dinesh.sahu@villbridge.in", service: "Plumber", experience: "6", area: "Ramgarh & 12 km radius", rate: "₹250/visit", availability: "Full Day (6 AM – 8 PM)", equipment: "Borewell Pipe Fitting & Overhead Tanks" },
+      { providerId: "GSP-1315", name: "Rajesh Mistri", phone: "9827099881", email: "rajesh.mistri@villbridge.in", service: "Mechanic", experience: "10", area: "All Villages in Block", rate: "₹300/visit", availability: "24/7 Urgent Calls", equipment: "Tractor Engine, Diesel Pump & Bike Repair" },
+      { providerId: "GSP-1402", name: "Harish Tanker Service", phone: "9752033445", email: "harish.tanker@villbridge.in", service: "Water Tanker", experience: "6", area: "Ramgarh & 20 km radius", rate: "₹800/trip", availability: "Full Day (6 AM – 8 PM)", equipment: "5,000L & 10,000L Clean Water Tankers" },
+      { providerId: "GSP-1508", name: "Kisan Agro Rentals", phone: "9893455667", email: "kisan.agro@villbridge.in", service: "Agricultural Equipment", experience: "9", area: "Sitapur & Ramgarh", rate: "₹450/hr", availability: "Full Day (6 AM – 8 PM)", equipment: "Seed Drill, Power Sprayer & Thresher" },
+      { providerId: "GSP-1601", name: "Mohan Vishwakarma", phone: "9826177889", email: "mohan.carpenter@villbridge.in", service: "Carpenter", experience: "11", area: "Ramgarh & 15 km radius", rate: "₹400/visit", availability: "Full Day (6 AM – 8 PM)", equipment: "Wooden Doors, Windows & Farm Cart Repair" },
+      { providerId: "GSP-1704", name: "Balram Rajmistri", phone: "9755488990", email: "balram.mason@villbridge.in", service: "Mason", experience: "12", area: "Sitapur & Ramgarh", rate: "₹600/day", availability: "Full Day (6 AM – 8 PM)", equipment: "House Construction, Plaster & Shed Work" },
+      { providerId: "GSP-1803", name: "Ganga Borewells", phone: "9893711220", email: "ganga.borewells@villbridge.in", service: "Borewell", experience: "10", area: "All Blocks (35 km radius)", rate: "₹120/ft", availability: "Full Day (6 AM – 8 PM)", equipment: "Hydraulic Borewell Rig & Flushing Unit" },
+      { providerId: "GSP-1906", name: "Sandeep Painters", phone: "9617244551", email: "sandeep.painters@villbridge.in", service: "Painter", experience: "6", area: "Ramgarh & nearby villages", rate: "₹500/day", availability: "Full Day (6 AM – 8 PM)", equipment: "Interior, Exterior & Waterproof Coating" },
+      { providerId: "GSP-2011", name: "Raju Pickup Transport", phone: "9425899001", email: "raju.transport@villbridge.in", service: "Goods Transport", experience: "7", area: "Mandi & Block Routes", rate: "₹500/trip", availability: "24/7 Urgent Calls", equipment: "Bolero Pickup & Mini Loader (1.5 Ton)" },
+      { providerId: "GSP-2105", name: "SkyKisan Drone Services", phone: "9827566770", email: "skykisan.drone@villbridge.in", service: "Drone Spray", experience: "3", area: "Ramgarh & Sitapur Farms", rate: "₹450/acre", availability: "Morning & Afternoon", equipment: "10L Agri Spray Drone + DGCA Pilot" }
+    ];
+
+    function getProviders() {
+      try {
+        const raw = localStorage.getItem(PROVIDERS_KEY);
+        if (raw === null) {
+          const seeded = DEFAULT_PROVIDERS.map((p) => ({ ...p, avatar: "", password: "1234" }));
+          localStorage.setItem(PROVIDERS_KEY, JSON.stringify(seeded));
+          return seeded;
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return DEFAULT_PROVIDERS.map((p) => ({ ...p, avatar: "", password: "1234" }));
+      }
+    }
+
+    function saveProviders(providers) {
+      localStorage.setItem(PROVIDERS_KEY, JSON.stringify(providers));
+    }
+
+    function getAllBookings() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(BOOKINGS_KEY));
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAllBookings(bookings) {
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
+    }
+
+    function toPublicProvider(p) {
+      return {
+        providerId: p.providerId,
+        name: p.name,
+        phone: p.phone,
+        email: p.email || "",
+        service: p.service,
+        experience: p.experience,
+        area: p.area,
+        rate: p.rate,
+        availability: p.availability || "Full Day (6 AM – 8 PM)",
+        equipment: p.equipment,
+        avatar: p.avatar || ""
+      };
+    }
+
+    let activeFilter = "all";
+    let activeProvider = null;
+    let providerBookings = [];
+
+    const providerAuthGate = document.getElementById("providerAuthGate");
+    const dashboardWorkspace = document.getElementById("dashboardWorkspace");
+    const providerLoginForm = document.getElementById("providerLoginForm");
+    const spLoginId = document.getElementById("spLoginId");
+    const spLoginPassword = document.getElementById("spLoginPassword");
+    const spLoginError = document.getElementById("spLoginError");
+    const providerLogoutBtn = document.getElementById("providerLogoutBtn");
+    const toggleDutyBtn = document.getElementById("toggleDutyBtn");
+    const requestsList = document.getElementById("requestsList");
+    const requestsEmpty = document.getElementById("requestsEmpty");
+    const toastContainer = document.getElementById("toastContainer");
+
+    function showToast(msg) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = msg;
+      toastContainer.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    function fetchProviderBookings() {
+      if (!activeProvider) return;
+      const all = getAllBookings();
+      providerBookings = all.filter(
+        (b) => b.providerId === activeProvider.providerId || b.serviceName === activeProvider.service
+      );
+      renderRequests();
+    }
+
+    function renderAuthState() {
+      try {
+        activeProvider = JSON.parse(localStorage.getItem(CURRENT_PROVIDER_KEY)) || null;
+      } catch {
+        activeProvider = null;
+      }
+
+      const loggedIn = Boolean(activeProvider && activeProvider.providerId);
+      providerAuthGate.hidden = loggedIn;
+      dashboardWorkspace.hidden = !loggedIn;
+      providerLogoutBtn.hidden = !loggedIn;
+
+      if (loggedIn) {
+        renderProfile();
+        fetchProviderBookings();
+      } else {
+        const prefillId = new URLSearchParams(window.location.search).get("id");
+        if (prefillId && !spLoginId.value) {
+          spLoginId.value = prefillId;
+        }
+      }
+    }
+
+    function renderProfile() {
+      if (!activeProvider) return;
+      document.getElementById("dashWelcomeName").textContent = activeProvider.name;
+      document.getElementById("dpServiceBadge").textContent = activeProvider.service;
+      document.getElementById("dpName").textContent = activeProvider.name;
+      document.getElementById("dpId").textContent = `Provider ID: ${activeProvider.providerId}`;
+
+      const dpAvatar = document.getElementById("dpAvatar");
+      if (activeProvider.avatar) {
+        dpAvatar.innerHTML = `<img src="${activeProvider.avatar}" alt="${activeProvider.name}" class="avatar-img" />`;
+      } else {
+        dpAvatar.textContent = (activeProvider.name || "S").split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+      }
+      document.getElementById("dpPhone").textContent = activeProvider.phone;
+      document.getElementById("dpEmail").innerHTML = activeProvider.email
+        ? `<a href="mailto:${activeProvider.email}" class="provider-opt-mail">${activeProvider.email}</a>`
+        : "-";
+      document.getElementById("dpExperience").textContent = `${activeProvider.experience} Years`;
+      document.getElementById("dpRate").textContent = activeProvider.rate;
+      document.getElementById("dpArea").textContent = activeProvider.area;
+      document.getElementById("dpAvailability").textContent = activeProvider.availability || "Full Day (6 AM – 8 PM)";
+      document.getElementById("dpEquipment").textContent = activeProvider.equipment;
+
+      const isBusy = activeProvider.availability === "Busy";
+      toggleDutyBtn.textContent = isBusy ? "Status: Busy" : "Status: Available";
+    }
+
+    // Profile Edit Mode Logic
+    const editProfileBtn = document.getElementById("editProfileBtn");
+    const profileViewMode = document.getElementById("profileViewMode");
+    const profileEditForm = document.getElementById("profileEditForm");
+    const cancelEditProfileBtn = document.getElementById("cancelEditProfileBtn");
+    const editProfileError = document.getElementById("editProfileError");
+    const editSmAvatarPreview = document.getElementById("editSmAvatarPreview");
+    const editSmPhotoInput = document.getElementById("editSmPhotoInput");
+    const removeSmPhotoBtn = document.getElementById("removeSmPhotoBtn");
+    const toggleSmPasswordBtn = document.getElementById("toggleSmPasswordBtn");
+    const smPasswordChangeFields = document.getElementById("smPasswordChangeFields");
+    const editCurrentPassword = document.getElementById("editCurrentPassword");
+    const editSmPasswordInput = document.getElementById("editPassword");
+    const editSmConfirmPasswordInput = document.getElementById("editConfirmPassword");
+    const editSmPassHint = document.getElementById("editSmPassHint");
+    const editSmConfirmHint = document.getElementById("editSmConfirmHint");
+    let pendingSmAvatar = "";
+
+    function updateSmPasswordHints() {
+      const pass = editSmPasswordInput.value;
+      const confirm = editSmConfirmPasswordInput.value;
+      editSmPassHint.textContent = !pass ? "" : pass.length >= 4 ? "✓ Password length looks good" : "Minimum 4 characters required";
+      editSmPassHint.className = !pass ? "field-hint" : pass.length >= 4 ? "field-hint valid" : "field-hint invalid";
+      editSmConfirmHint.textContent = !confirm ? "" : pass === confirm ? "✓ Passwords match" : "Passwords do not match";
+      editSmConfirmHint.className = !confirm ? "field-hint" : pass === confirm ? "field-hint valid" : "field-hint invalid";
+    }
+
+    function resetSmPasswordPanel() {
+      smPasswordChangeFields.hidden = true;
+      toggleSmPasswordBtn.textContent = "Change Password";
+      toggleSmPasswordBtn.setAttribute("aria-expanded", "false");
+      editCurrentPassword.value = "";
+      editSmPasswordInput.value = "";
+      editSmConfirmPasswordInput.value = "";
+      editSmPassHint.textContent = "";
+      editSmPassHint.className = "field-hint";
+      editSmConfirmHint.textContent = "";
+      editSmConfirmHint.className = "field-hint";
+    }
+
+    toggleSmPasswordBtn.addEventListener("click", () => {
+      const isOpen = !smPasswordChangeFields.hidden;
+      if (isOpen) {
+        resetSmPasswordPanel();
+      } else {
+        smPasswordChangeFields.hidden = false;
+        toggleSmPasswordBtn.textContent = "Cancel";
+        toggleSmPasswordBtn.setAttribute("aria-expanded", "true");
+        editCurrentPassword.focus();
+      }
+    });
+
+    editSmPasswordInput.addEventListener("input", updateSmPasswordHints);
+    editSmConfirmPasswordInput.addEventListener("input", updateSmPasswordHints);
+
+    function readAndResizeAvatar(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 180;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderEditSmAvatar(name, avatar) {
+      if (avatar) {
+        editSmAvatarPreview.innerHTML = `<img src="${avatar}" alt="${name}" class="avatar-img" />`;
+      } else {
+        editSmAvatarPreview.textContent = (name || "S").split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+      }
+    }
+
+    editSmPhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        pendingSmAvatar = await readAndResizeAvatar(file);
+        renderEditSmAvatar(document.getElementById("editName").value, pendingSmAvatar);
+      } catch {
+        showToast("Could not load image file.");
+      }
+    });
+
+    removeSmPhotoBtn.addEventListener("click", () => {
+      pendingSmAvatar = "";
+      editSmPhotoInput.value = "";
+      renderEditSmAvatar(document.getElementById("editName").value, "");
+    });
+
+    function setEditMode(isEditing) {
+      profileViewMode.hidden = isEditing;
+      profileEditForm.hidden = !isEditing;
+      editProfileBtn.hidden = isEditing;
+      editProfileError.hidden = true;
+    }
+
+    editProfileBtn.addEventListener("click", () => {
+      if (!activeProvider) return;
+      document.getElementById("editName").value = activeProvider.name || "";
+      document.getElementById("editPhone").value = activeProvider.phone || "";
+      document.getElementById("editEmail").value = activeProvider.email || "";
+      document.getElementById("editService").value = activeProvider.service || "Tractor Rental";
+      document.getElementById("editExperience").value = activeProvider.experience || "1";
+      document.getElementById("editRate").value = activeProvider.rate || "";
+      document.getElementById("editArea").value = activeProvider.area || "";
+      document.getElementById("editAvailability").value = activeProvider.availability || "Full Day (6 AM – 8 PM)";
+      document.getElementById("editEquipment").value = activeProvider.equipment || "";
+      resetSmPasswordPanel();
+      pendingSmAvatar = activeProvider.avatar || "";
+      editSmPhotoInput.value = "";
+      renderEditSmAvatar(activeProvider.name, pendingSmAvatar);
+      setEditMode(true);
+    });
+
+    cancelEditProfileBtn.addEventListener("click", () => setEditMode(false));
+
+    profileEditForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeProvider) return;
+
+      const name = document.getElementById("editName").value.trim();
+      const phone = document.getElementById("editPhone").value.replace(/\D/g, "");
+      const email = document.getElementById("editEmail").value.trim();
+      const service = document.getElementById("editService").value;
+      const experience = document.getElementById("editExperience").value.trim();
+      const rate = document.getElementById("editRate").value.trim();
+      const area = document.getElementById("editArea").value.trim();
+      const availability = document.getElementById("editAvailability").value;
+      const equipment = document.getElementById("editEquipment").value.trim();
+      const currentPassword = editCurrentPassword.value;
+      const newPassword = editSmPasswordInput.value;
+      const confirmPassword = editSmConfirmPasswordInput.value;
+      const changingPassword = !smPasswordChangeFields.hidden || Boolean(currentPassword || newPassword || confirmPassword);
+
+      if (!name || !/^\d{10}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !experience || !rate || !area || !equipment) {
+        editProfileError.textContent = "Please fill all profile fields with a valid 10-digit mobile number and email.";
+        editProfileError.hidden = false;
+        return;
+      }
+
+      const providers = getProviders();
+      const idx = providers.findIndex((p) => p.providerId === activeProvider.providerId);
+      if (idx < 0) {
+        editProfileError.textContent = "Service Man not found.";
+        editProfileError.hidden = false;
+        return;
+      }
+
+      const existingPassword = providers[idx].password || "1234";
+      if (changingPassword) {
+        if (currentPassword !== existingPassword) {
+          editProfileError.textContent = "Current password is incorrect.";
+          editProfileError.hidden = false;
+          return;
+        }
+        if (!newPassword || newPassword.length < 4) {
+          editProfileError.textContent = "New password must be at least 4 characters.";
+          editProfileError.hidden = false;
+          return;
+        }
+        if (newPassword !== confirmPassword) {
+          editProfileError.textContent = "New password and confirm password do not match.";
+          editProfileError.hidden = false;
+          return;
+        }
+      }
+
+      providers[idx] = {
+        ...providers[idx],
+        name,
+        phone,
+        email,
+        service,
+        experience: String(experience),
+        rate,
+        area,
+        availability,
+        equipment,
+        avatar: pendingSmAvatar || "",
+        password: changingPassword ? newPassword : existingPassword
+      };
+      saveProviders(providers);
+
+      activeProvider = toPublicProvider(providers[idx]);
+      localStorage.setItem(CURRENT_PROVIDER_KEY, JSON.stringify(activeProvider));
+      resetSmPasswordPanel();
+      setEditMode(false);
+      renderProfile();
+      fetchProviderBookings();
+      showToast(changingPassword ? "Profile and password updated!" : "Profile updated!");
+    });
+
+    function getMatchingRequests() {
+      return providerBookings;
+    }
+
+    function normalizeBucket(status) {
+      if (status === "Completed") return "completed";
+      if (status === "Accepted" || status === "Accepted by Provider" || status === "Provider Assigned") return "accepted";
+      if (status === "Rejected" || status === "Declined" || status === "Cancelled") return "declined";
+      return "pending";
+    }
+
+    function renderRequests() {
+      const all = getMatchingRequests();
+
+      document.getElementById("kpiTotal").textContent = all.length;
+      document.getElementById("kpiPending").textContent = all.filter((b) => normalizeBucket(b.status) === "pending").length;
+      document.getElementById("kpiAccepted").textContent = all.filter((b) => normalizeBucket(b.status) === "accepted").length;
+      document.getElementById("kpiCompleted").textContent = all.filter((b) => normalizeBucket(b.status) === "completed").length;
+
+      const filtered = all.filter((b) => activeFilter === "all" || normalizeBucket(b.status) === activeFilter);
+      if (filtered.length === 0) {
+        requestsList.innerHTML = "";
+        requestsEmpty.hidden = false;
+        return;
+      }
+
+      requestsEmpty.hidden = true;
+      requestsList.innerHTML = filtered
+        .map((b) => {
+          const bucket = normalizeBucket(b.status);
+          const pillClass =
+            bucket === "completed" || bucket === "accepted"
+              ? "status-confirmed"
+              : bucket === "declined"
+              ? "status-declined"
+              : "status-pending";
+
+          return `
+          <article class="request-card">
+            <div class="request-card-top">
+              <div>
+                <strong>${b.serviceName}</strong>
+                <span class="booking-ref"> • ${b.ref}</span>
+              </div>
+              <span class="status-pill ${pillClass}">${b.status}</span>
+            </div>
+            <div class="request-meta">
+              <span><strong>Customer:</strong> ${b.customerName || "Village Customer"}</span>
+              <span><strong>Phone:</strong> <a href="tel:+91${b.customerPhone || b.userPhone}" class="provider-opt-call">${b.customerPhone || b.userPhone}</a></span>
+              <span><strong>Village:</strong> ${b.village}</span>
+              <span><strong>Schedule:</strong> ${b.date} (${b.timeSlot})</span>
+            </div>
+            ${b.notes ? `<p class="request-notes"><strong>Work Details:</strong> ${b.notes}</p>` : ""}
+            ${b.review ? `<div class="submitted-review">Customer Review: ★ ${b.review.rating}/5 — "${b.review.comment || "Great service!"}"</div>` : ""}
+            <div class="request-actions">
+              <a href="tel:+91${b.customerPhone || b.userPhone}" class="btn btn-outline btn-sm">📞 Call Customer</a>
+              <a href="sms:+91${b.customerPhone || b.userPhone}?body=${encodeURIComponent(`Hello ${b.customerName || ""}, regarding your VillBridge ${b.serviceName} booking (${b.ref}).`)}" class="btn btn-outline btn-sm">💬 Message</a>
+              ${
+                bucket === "pending"
+                  ? `<button type="button" class="btn btn-primary btn-sm req-action-btn" data-ref="${b.ref}" data-action="accept">Accept</button>
+                     <button type="button" class="btn btn-outline btn-sm req-action-btn" data-ref="${b.ref}" data-action="reject">Reject</button>`
+                  : bucket === "accepted"
+                  ? `<button type="button" class="btn btn-primary btn-sm req-action-btn" data-ref="${b.ref}" data-action="complete">Mark Completed</button>`
+                  : `<span class="request-done-label">No pending actions</span>`
+              }
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    providerLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredId = spLoginId.value.trim();
+      const enteredPass = spLoginPassword.value.trim();
+
+      if (!enteredId || !enteredPass) {
+        spLoginError.textContent = "Please enter your Service Man ID (or Mobile) and password.";
+        spLoginError.hidden = false;
+        return;
+      }
+
+      const idUpper = enteredId.toUpperCase();
+      const match = getProviders().find(
+        (p) =>
+          (p.providerId.toUpperCase() === idUpper || p.phone === enteredId) &&
+          (p.password || "1234") === enteredPass
+      );
+
+      if (!match) {
+        spLoginError.textContent = "Invalid Service Man ID / Mobile or password.";
+        spLoginError.hidden = false;
+        return;
+      }
+
+      const publicProvider = toPublicProvider(match);
+      spLoginError.hidden = true;
+      localStorage.setItem(CURRENT_PROVIDER_KEY, JSON.stringify(publicProvider));
+      providerLoginForm.reset();
+      renderAuthState();
+      triggerProviderIntro(publicProvider.name, `${publicProvider.providerId} • ${publicProvider.service}`);
+      showToast(`Welcome back, ${publicProvider.name}!`);
+    });
+
+    function triggerProviderIntro(name, sub) {
+      const overlay = document.getElementById("loginIntroOverlay");
+      document.getElementById("introGreetingTitle").textContent = `Welcome, ${name}!`;
+      document.getElementById("introGreetingSub").textContent = sub;
+      overlay.classList.remove("closing");
+      overlay.hidden = false;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = i === 3 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.11);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.11 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.11);
+            osc.stop(ctx.currentTime + i * 0.11 + 0.45);
+          });
+        }
+      } catch {}
+      const close = () => {
+        if (overlay.hidden) return;
+        overlay.classList.add("closing");
+        setTimeout(() => {
+          overlay.hidden = true;
+          overlay.classList.remove("closing");
+        }, 420);
+      };
+      document.getElementById("skipIntroBtn").onclick = close;
+      setTimeout(close, 2400);
+    }
+
+    providerLogoutBtn.addEventListener("click", () => {
+      localStorage.removeItem(CURRENT_PROVIDER_KEY);
+      renderAuthState();
+      showToast("Logged out of Service Man Dashboard.");
+    });
+
+    toggleDutyBtn.addEventListener("click", () => {
+      if (!activeProvider) return;
+      const nextAvailability = activeProvider.availability === "Busy" ? "Full Day (6 AM – 8 PM)" : "Busy";
+      const providers = getProviders();
+      const idx = providers.findIndex((p) => p.providerId === activeProvider.providerId);
+      if (idx >= 0) {
+        providers[idx].availability = nextAvailability;
+        saveProviders(providers);
+        activeProvider = toPublicProvider(providers[idx]);
+      } else {
+        activeProvider.availability = nextAvailability;
+      }
+      localStorage.setItem(CURRENT_PROVIDER_KEY, JSON.stringify(activeProvider));
+      renderProfile();
+      showToast(`Availability updated: ${activeProvider.availability}`);
+    });
+
+    document.querySelectorAll("[data-req-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-req-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.reqFilter;
+        renderRequests();
+      });
+    });
+
+    requestsList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".req-action-btn");
+      if (!btn || !activeProvider) return;
+      const ref = btn.dataset.ref;
+      const action = btn.dataset.action;
+
+      const status =
+        action === "accept" ? "Accepted" : action === "complete" ? "Completed" : "Rejected";
+
+      const all = getAllBookings();
+      const idx = all.findIndex((b) => b.ref === ref);
+      if (idx < 0) {
+        showToast("Booking not found.");
+        return;
+      }
+      all[idx].status = status;
+      all[idx].providerId = activeProvider.providerId;
+      all[idx].providerName = `${activeProvider.name} (${activeProvider.providerId})`;
+      saveAllBookings(all);
+      showToast(`Booking ${ref} marked as ${status}.`);
+      fetchProviderBookings();
+    });
+
+    window.addEventListener("storage", () => {
+      renderAuthState();
+    });
+
+    renderAuthState();
+  </script>
+</body>
+</html>

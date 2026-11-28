@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Login &amp; Registration — VillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="VillBridge Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#1B4332" />
+            <path d="M7 23C10.5 16.5 15 14 18 14C21 14 25.5 16.5 29 23" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M11 23V18.5M18 23V14M25 23V18.5" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" />
+            <path d="M6 25.5H30" stroke="#95D5B2" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="vb-title" id="vbTitle" aria-label="VillBridge">VillBridge</strong>
+          <small id="brandServiceTicker" class="vb-ticker">Rural Services Hub</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="provider-register.html" class="btn btn-outline btn-sm">Service Man Registration</a>
+        <a href="provider-dashboard.html" class="btn btn-primary btn-sm">Service Man Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell login-portrait-shell">
+    <section class="page-card login-portrait-card">
+      <div class="portrait-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </div>
+      <span class="section-eyebrow">Service User Portal</span>
+      <h1>User Login &amp; Registration</h1>
+      <p class="page-sub">Sign in to book tractors, electricians, plumbers, mechanics, and water tankers faster.</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="User authentication tabs">
+        <button type="button" class="auth-tab active" id="pageLoginTab" role="tab" aria-selected="true">User Login</button>
+        <button type="button" class="auth-tab" id="pageRegisterTab" role="tab" aria-selected="false">New User Register</button>
+      </div>
+
+      <!-- User Login Form -->
+      <form id="pageLoginForm" novalidate>
+        <div class="form-group">
+          <label for="pLoginPhone">Registered Mobile Number</label>
+          <input type="tel" id="pLoginPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required />
+          <small class="field-hint" id="pLoginPhoneHint"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="pLoginPassword">Password / PIN</label>
+          <input type="password" id="pLoginPassword" placeholder="Enter your password or 4-digit PIN" required />
+        </div>
+
+        <p class="form-error" id="pLoginError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Login to VillBridge</button>
+      </form>
+
+      <!-- User Registration Form -->
+      <form id="pageRegisterForm" novalidate hidden>
+        <div class="form-group">
+          <label for="pRegName">Full Name</label>
+          <input type="text" id="pRegName" placeholder="e.g., Ramesh Kumar" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pRegPhone">Mobile Number</label>
+            <input type="tel" id="pRegPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" required />
+            <small class="field-hint" id="pRegPhoneHint"></small>
+          </div>
+          <div class="form-group">
+            <label for="pRegVillage">Village / Panchayat</label>
+            <input type="text" id="pRegVillage" placeholder="e.g., Ramgarh" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pRegType">Account Type</label>
+          <select id="pRegType">
+            <option value="Farmer">Farmer / Farm Owner</option>
+            <option value="Household">Village Household</option>
+            <option value="Shop / Small Business">Shop / Small Business</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pRegPass">Create Password / PIN</label>
+            <input type="password" id="pRegPass" placeholder="Min. 4 characters" minlength="4" required />
+            <small class="field-hint" id="pRegPassHint"></small>
+          </div>
+          <div class="form-group">
+            <label for="pRegConfirm">Confirm Password</label>
+            <input type="password" id="pRegConfirm" placeholder="Re-enter password" minlength="4" required />
+            <small class="field-hint" id="pRegConfirmHint"></small>
+          </div>
+        </div>
+
+        <p class="form-error" id="pRegError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Create User Account</button>
+      </form>
+
+      <p class="auth-switch-note">
+        Are you a Tractor Owner, Electrician, Plumber, or Mechanic?
+        <a href="provider-register.html" class="link-btn">Register as Service Man</a>
+      </p>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="vb-title.js"></script>
+  <script>
+    const USERS_KEY = "villbridge_users";
+    const CURRENT_USER_KEY = "villbridge_current_user";
+
+    const loginTab = document.getElementById("pageLoginTab");
+    const registerTab = document.getElementById("pageRegisterTab");
+    const loginForm = document.getElementById("pageLoginForm");
+    const registerForm = document.getElementById("pageRegisterForm");
+    const loginPhone = document.getElementById("pLoginPhone");
+    const loginPhoneHint = document.getElementById("pLoginPhoneHint");
+    const regPhone = document.getElementById("pRegPhone");
+    const regPhoneHint = document.getElementById("pRegPhoneHint");
+    const regPass = document.getElementById("pRegPass");
+    const regPassHint = document.getElementById("pRegPassHint");
+    const regConfirm = document.getElementById("pRegConfirm");
+    const regConfirmHint = document.getElementById("pRegConfirmHint");
+    const loginError = document.getElementById("pLoginError");
+    const regError = document.getElementById("pRegError");
+
+    function switchTab(mode) {
+      const isLogin = mode === "login";
+      loginTab.classList.toggle("active", isLogin);
+      loginTab.setAttribute("aria-selected", String(isLogin));
+      registerTab.classList.toggle("active", !isLogin);
+      registerTab.setAttribute("aria-selected", String(!isLogin));
+      loginForm.hidden = !isLogin;
+      registerForm.hidden = isLogin;
+      loginError.hidden = true;
+      regError.hidden = true;
+    }
+
+    loginTab.addEventListener("click", () => switchTab("login"));
+    registerTab.addEventListener("click", () => switchTab("register"));
+
+    if (new URLSearchParams(window.location.search).get("tab") === "register") {
+      switchTab("register");
+    }
+
+    function bindPhoneHint(inputEl, hintEl) {
+      inputEl.addEventListener("input", () => {
+        const val = inputEl.value.replace(/\D/g, "");
+        inputEl.value = val;
+        if (!val) {
+          hintEl.textContent = "";
+          hintEl.className = "field-hint";
+        } else if (/^\d{10}$/.test(val)) {
+          hintEl.textContent = "✓ Valid 10-digit mobile number";
+          hintEl.className = "field-hint valid";
+        } else {
+          hintEl.textContent = `${10 - val.length} more digit(s) needed`;
+          hintEl.className = "field-hint invalid";
+        }
+      });
+    }
+
+    bindPhoneHint(loginPhone, loginPhoneHint);
+    bindPhoneHint(regPhone, regPhoneHint);
+
+    function updatePasswordHints() {
+      const p = regPass.value;
+      const c = regConfirm.value;
+      regPassHint.textContent = !p ? "" : p.length >= 4 ? "✓ Password length looks good" : "Minimum 4 characters required";
+      regPassHint.className = !p ? "field-hint" : p.length >= 4 ? "field-hint valid" : "field-hint invalid";
+      regConfirmHint.textContent = !c ? "" : p === c ? "✓ Passwords match" : "Passwords do not match";
+      regConfirmHint.className = !c ? "field-hint" : p === c ? "field-hint valid" : "field-hint invalid";
+    }
+
+    regPass.addEventListener("input", updatePasswordHints);
+    regConfirm.addEventListener("input", updatePasswordHints);
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function playLoginChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.09);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.09);
+          osc.stop(ctx.currentTime + i * 0.09 + 0.32);
+        });
+      } catch {}
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = loginPhone.value.trim();
+      const password = document.getElementById("pLoginPassword").value;
+
+      if (!/^\d{10}$/.test(phone) || !password) {
+        loginError.textContent = "Please enter your 10-digit mobile number and password.";
+        loginError.hidden = false;
+        return;
+      }
+
+      const user = getUsers().find((u) => u.phone === phone && u.password === password);
+      if (!user) {
+        loginError.textContent = "Invalid mobile number or password.";
+        loginError.hidden = false;
+        return;
+      }
+
+      const publicUser = {
+        id: user.id || Date.now(),
+        name: user.name,
+        phone: user.phone,
+        village: user.village,
+        userType: user.userType,
+        avatar: user.avatar || ""
+      };
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(publicUser));
+      playLoginChime();
+      setTimeout(() => {
+        window.location.href = "index.html?welcome=1";
+      }, 320);
+    });
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("pRegName").value.trim();
+      const phone = regPhone.value.trim();
+      const village = document.getElementById("pRegVillage").value.trim();
+      const userType = document.getElementById("pRegType").value;
+      const password = regPass.value;
+      const confirm = regConfirm.value;
+
+      if (!name || !/^\d{10}$/.test(phone) || !village || password.length < 4 || password !== confirm) {
+        regError.textContent = "Please fill all fields with a valid 10-digit mobile number and matching password (min 4 chars).";
+        regError.hidden = false;
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some((u) => u.phone === phone)) {
+        regError.textContent = "Mobile number is already registered. Please login.";
+        regError.hidden = false;
+        return;
+      }
+
+      const newUser = {
+        id: Date.now(),
+        name,
+        phone,
+        village,
+        userType,
+        password,
+        avatar: ""
+      };
+      users.push(newUser);
+      saveUsers(users);
+
+      const publicUser = {
+        id: newUser.id,
+        name: newUser.name,
+        phone: newUser.phone,
+        village: newUser.village,
+        userType: newUser.userType,
+        avatar: ""
+      };
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(publicUser));
+      playLoginChime();
+      setTimeout(() => {
+        window.location.href = "index.html?welcome=1";
+      }, 320);
+    });
+  </script>
+</body>
+</html>

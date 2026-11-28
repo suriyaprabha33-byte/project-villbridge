@@ -1,0 +1,797 @@
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VillBridge — Rural Services Hub</title>
+  <meta name="description" content="Book trusted rural services near your village: Tractor Rental, Electrician, Plumber, Mechanic, Water Tanker, and Agricultural Equipment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      const user = JSON.parse(localStorage.getItem("villbridge_current_user"));
+      if (!user || !user.phone) {
+        window.location.replace("login.html");
+      }
+    } catch {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="VillBridge Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#1B4332" />
+            <path d="M7 23C10.5 16.5 15 14 18 14C21 14 25.5 16.5 29 23" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M11 23V18.5M18 23V14M25 23V18.5" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" />
+            <path d="M6 25.5H30" stroke="#95D5B2" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="vb-title" id="vbTitle" aria-label="VillBridge">VillBridge</strong>
+          <small id="brandServiceTicker" class="vb-ticker">Rural Services Hub</small>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#how-it-works" data-i18n="navHow">How It Works</a>
+        <a href="#why-villbridge" data-i18n="navWhy">Why Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-select-wrap" title="Select Language">
+          <span aria-hidden="true">🌐</span>
+          <select id="languageSelect" class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          </select>
+        </div>
+
+        <a href="tel:+911800123456" class="helpline-pill" title="Toll-Free Helpline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>1800-123-456</span>
+        </a>
+
+        <!-- Unified Profile Option -->
+        <div class="profile-menu-wrap" id="profileMenuWrap">
+          <button
+            type="button"
+            class="profile-trigger"
+            id="profileMenuBtn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="profileDropdown"
+          >
+            <span class="user-avatar" id="userAvatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="profile-trigger-label" id="userDisplayName">Profile</span>
+            <span class="badge-count" id="bookingCountBadge" hidden>0</span>
+            <svg class="profile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <!-- Guest Options -->
+            <div id="profileGuestMenu">
+              <a href="login.html" class="profile-item" role="menuitem">
+                <span>🔑</span> User Login
+              </a>
+              <a href="login.html?tab=register" class="profile-item" role="menuitem">
+                <span>📝</span> Register (Service User)
+              </a>
+              <button type="button" class="profile-item open-track-modal" role="menuitem">
+                <span>📍</span> Track Booking
+              </button>
+              <div class="profile-divider" role="separator"></div>
+              <a href="provider-register.html" class="profile-item" role="menuitem">
+                <span>🚜</span> Service Man Registration
+              </a>
+              <a href="provider-dashboard.html" class="profile-item" role="menuitem">
+                <span>🛠️</span> Service Man Dashboard
+              </a>
+            </div>
+
+            <!-- Logged-in Options -->
+            <div id="profileUserMenu" hidden>
+              <div class="profile-user-header">
+                <strong id="profileMenuName">User</strong>
+                <small id="userDisplayVillage">Village</small>
+              </div>
+              <button type="button" class="profile-item" id="openDashboardBtn" role="menuitem">
+                <span>📋</span> My Bookings
+                <span class="badge-count profile-item-badge" id="menuBookingCount">0</span>
+              </button>
+              <button type="button" class="profile-item open-track-modal" role="menuitem">
+                <span>📍</span> Track Booking
+              </button>
+              <button type="button" class="profile-item" id="openEditUserProfileBtn" role="menuitem">
+                <span>✏️</span> Edit Profile
+              </button>
+              <div class="profile-divider" role="separator"></div>
+              <button type="button" class="profile-item profile-item-danger" id="logoutBtn" role="menuitem">
+                <span>🚪</span> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#how-it-works" class="mobile-link">How It Works</a>
+      <a href="#why-villbridge" class="mobile-link">Why Us</a>
+      <a href="tel:+911800123456" class="mobile-link">Call Helpline: 1800-123-456</a>
+
+      <div class="mobile-auth-group" id="mobileGuestActions">
+        <a href="login.html" class="btn btn-outline btn-block">User Login</a>
+        <a href="login.html?tab=register" class="btn btn-primary btn-block">Register as Service User</a>
+      </div>
+
+      <div class="mobile-auth-group" id="mobileUserActions" hidden>
+        <button type="button" class="btn btn-primary btn-block" id="mobileDashboardBtn">
+          My Bookings (<span id="mobileBookingCount">0</span>)
+        </button>
+        <button type="button" class="btn btn-outline btn-block" id="mobileEditProfileBtn">Edit Profile</button>
+        <button type="button" class="btn btn-outline btn-block" id="mobileLogoutBtn">Logout</button>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-block open-track-modal">Track Booking</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">
+            <span class="dot"></span>
+            <span data-i18n="heroBadge">Serving 120+ Villages &amp; Gram Panchayats</span>
+          </span>
+          <h1 data-i18n="heroTitle">Trusted Rural Services, Right at Your Doorstep</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Book verified tractor rentals, farm equipment, electricians, plumbers, mechanics, and water tankers with transparent local rates and fast dispatch.
+          </p>
+
+          <!-- Search Bar -->
+          <form class="search-bar" id="searchForm" role="search">
+            <div class="search-input-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="serviceSearch"
+                placeholder="Search tractor, electrician, water tanker..."
+                aria-label="Search rural services"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="findServiceBtn">Find Service</button>
+          </form>
+
+          <!-- Quick Trust Metrics -->
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>450+</strong>
+              <span>Verified Providers</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat">
+              <strong>30 min</strong>
+              <span>Avg. Callback</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat">
+              <strong>Fixed</strong>
+              <span>Upfront Rates</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-card-top">
+            <span class="pill-green">Most Booked Today</span>
+            <span class="pill-amber">4.9 ★ Local Rating</span>
+          </div>
+          <div class="hero-highlight-list">
+            <div class="highlight-item">
+              <div class="hi-icon hi-amber">🚜</div>
+              <div>
+                <strong>45 HP Tractor + Rotavator</strong>
+                <span>Available in Ramgarh &amp; nearby 15 km</span>
+              </div>
+              <span class="hi-price">₹600/hr</span>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon hi-green">⚡</div>
+              <div>
+                <strong>Submersible &amp; Pump Electrician</strong>
+                <span>Same-day visit for farm &amp; home</span>
+              </div>
+              <span class="hi-price">₹250/visit</span>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon hi-blue">💧</div>
+              <div>
+                <strong>5,000L Clean Water Tanker</strong>
+                <span>Drinking &amp; irrigation supply</span>
+              </div>
+              <span class="hi-price">₹800/trip</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="servicesEyebrow">Our Services</span>
+            <h2 data-i18n="servicesTitle">Everything Your Farm &amp; Home Needs</h2>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="filter-chips" role="tablist" aria-label="Filter services by category">
+            <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All Services</button>
+            <button type="button" class="chip" data-filter="farming" role="tab" aria-selected="false" data-i18n="filterFarming">Farm &amp; Machinery</button>
+            <button type="button" class="chip" data-filter="home" role="tab" aria-selected="false" data-i18n="filterHome">Home &amp; Repairs</button>
+            <button type="button" class="chip" data-filter="utilities" role="tab" aria-selected="false" data-i18n="filterUtilities">Water &amp; Supply</button>
+          </div>
+        </div>
+
+        <!-- Service Cards Grid -->
+        <div class="services-grid" id="servicesGrid">
+          <!-- Cards are rendered by app.js for clean filtering & modal binding -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p>No services matched "<span id="emptyQuery"></span>".</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Show All Services</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow" data-i18n="howEyebrow">Simple Process</span>
+          <h2 data-i18n="howTitle">Book in 3 Easy Steps</h2>
+          <p class="section-sub" data-i18n="howSub">No complicated apps. Request online in 30 seconds or call our toll-free village helpline.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Choose a Service</h3>
+            <p>Pick tractor rental, electrician, plumber, mechanic, water tanker, or farm equipment with clear starting rates.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Enter Village &amp; Time</h3>
+            <p>Share your village name, mobile number, and preferred date or urgent requirement.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Confirmed Local Dispatch</h3>
+            <p>A verified provider near your panchayat calls you back to confirm and arrives on schedule.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why VillBridge -->
+    <section class="why-section" id="why-villbridge">
+      <div class="container why-grid">
+        <div class="why-content">
+          <span class="section-eyebrow" data-i18n="whyEyebrow">Why VillBridge</span>
+          <h2 data-i18n="whyTitle">Built for Rural Reliability</h2>
+          <p>Finding a dependable mechanic during harvest or an electrician when a borewell motor trips shouldn't take all day. VillBridge connects you directly with vetted local operators.</p>
+          <ul class="why-list">
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Verified Local Operators</strong>
+                <span>ID-checked drivers, technicians, and equipment owners from nearby blocks.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Transparent Upfront Pricing</strong>
+                <span>Standard hourly, per-visit, and per-acre rates with zero hidden charges.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Pay After Service</strong>
+                <span>Pay via Cash or UPI directly once the job is completed to your satisfaction.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="provider-cta-card">
+          <span class="pill-amber">For Local Operators</span>
+          <h3>Own a Tractor, Tanker, or Skilled Trade?</h3>
+          <p>Join VillBridge to get steady bookings from villages around your block with zero middleman commission.</p>
+          <a href="provider-register.html" class="btn btn-primary btn-block">Register as a Service Man</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-text">
+            <strong>VillBridge</strong>
+            <small>Rural Services Hub</small>
+          </span>
+        </div>
+        <p class="footer-desc">Connecting rural households and farmers with reliable machinery, skilled technicians, and essential utilities.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Tractor Rental</a></li>
+          <li><a href="#services">Electrician</a></li>
+          <li><a href="#services">Plumber</a></li>
+          <li><a href="#services">Mechanic</a></li>
+          <li><a href="#services">Water Tanker</a></li>
+          <li><a href="#services">Agricultural Equipment</a></li>
+          <li><a href="#services">Carpenter</a></li>
+          <li><a href="#services">Mason</a></li>
+          <li><a href="#services">Borewell</a></li>
+          <li><a href="#services">Painter</a></li>
+          <li><a href="#services">Goods Transport</a></li>
+          <li><a href="#services">Drone Spray</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li>Helpline: <a href="tel:+911800123456">1800-123-456</a></li>
+          <li>Hours: 6:00 AM – 10:00 PM</li>
+          <li><a href="#how-it-works">How Booking Works</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="yearNow"></span> VillBridge Rural Services Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Quick Booking Modal -->
+  <div class="modal-backdrop profile-portrait-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-dialog profile-portrait-card booking-portrait-card">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking dialog">&times;</button>
+
+      <div id="bookingFormView">
+        <span class="section-eyebrow" id="modalServiceCategory">Service Request</span>
+        <h3 id="bookingModalTitle">Book Service</h3>
+        <p class="modal-rate" id="modalServiceRate"></p>
+
+        <!-- Step 1: Registered Service Men List -->
+        <div class="modal-providers-section" id="modalProvidersSection">
+          <div class="modal-providers-head">
+            <strong>Choose a Service Provider</strong>
+            <span id="modalProvidersCount">0</span>
+          </div>
+          <div class="form-group modal-village-search">
+            <input
+              type="search"
+              id="modalVillageFilter"
+              placeholder="Search providers by village or block (e.g., Ramgarh)..."
+              aria-label="Search providers by village"
+            />
+          </div>
+          <div class="modal-providers-list" id="modalProvidersList"></div>
+        </div>
+
+        <!-- Step 2: Selected Service Person Details + Book Now Button -->
+        <div class="provider-detail-view" id="providerDetailView" hidden>
+          <button type="button" class="link-btn back-step-btn" id="backToProvidersBtn">&larr; Back to Service Providers</button>
+          <div class="provider-detail-card" id="providerDetailCard"></div>
+          <button type="button" class="btn btn-primary btn-block" id="proceedToBookBtn">Book Now</button>
+        </div>
+
+        <!-- Step 3: Booking Form -->
+        <form id="bookingForm" novalidate hidden>
+          <div class="selected-provider-banner" id="selectedProviderBanner">
+            <span id="selectedProviderBannerText">Selected Provider</span>
+            <button type="button" class="link-btn" id="changeProviderBtn">Change</button>
+          </div>
+          <input type="hidden" id="bookingServiceId" name="serviceId" />
+          <input type="hidden" id="selectedProviderName" name="selectedProviderName" />
+
+          <div class="form-group">
+            <label for="customerName">Your Name</label>
+            <input type="text" id="customerName" name="customerName" placeholder="e.g., Ramesh Kumar" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerPhone">Mobile Number</label>
+              <input type="tel" id="customerPhone" name="customerPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="villageName">Village / Panchayat</label>
+              <input type="text" id="villageName" name="villageName" placeholder="e.g., Ramgarh" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingDate">Preferred From Date</label>
+              <input type="date" id="bookingDate" name="bookingDate" required />
+            </div>
+            <div class="form-group">
+              <label for="bookingEndDate">Preferred End Date</label>
+              <input type="date" id="bookingEndDate" name="bookingEndDate" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="timeSlot">Preferred Time</label>
+            <select id="timeSlot" name="timeSlot">
+              <option value="Morning (6 AM - 11 AM)">Morning (6 AM – 11 AM)</option>
+              <option value="Afternoon (11 AM - 4 PM)">Afternoon (11 AM – 4 PM)</option>
+              <option value="Evening (4 PM - 8 PM)">Evening (4 PM – 8 PM)</option>
+              <option value="All Day (6 AM - 8 PM)">All Day (6 AM – 8 PM)</option>
+              <option value="Urgent / Immediate">Urgent / Immediate</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingNotes">Work Details (Optional)</label>
+            <textarea id="bookingNotes" name="bookingNotes" rows="2" placeholder="e.g., 2 acres plowing, or borewell motor starter issue"></textarea>
+          </div>
+
+          <p class="form-error" id="bookingError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm Booking Request</button>
+        </form>
+      </div>
+
+      <div id="bookingSuccessView" class="modal-success" hidden>
+        <div class="success-badge" aria-hidden="true">✓</div>
+        <h3>Booking Request Received!</h3>
+        <p id="bookingSuccessSummary"></p>
+        <div class="ref-box">
+          <span>Reference ID</span>
+          <strong id="bookingRefId">GS-0000</strong>
+        </div>
+        <p class="success-note">Your request is now <strong>Pending</strong> provider confirmation. You can track live status updates anytime.</p>
+        <div class="form-row">
+          <button type="button" class="btn btn-outline btn-block" id="trackThisBookingBtn">Track Booking</button>
+          <button type="button" class="btn btn-primary btn-block" id="doneBookingBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Provider Registration Modal -->
+  <div class="modal-backdrop" id="providerModal" role="dialog" aria-modal="true" aria-labelledby="providerModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeProviderModal" aria-label="Close registration dialog">&times;</button>
+
+      <div id="providerFormView">
+        <span class="section-eyebrow">Partner With Us</span>
+        <h3 id="providerModalTitle">Join VillBridge as a Provider</h3>
+        <p class="modal-rate">Get direct local bookings in your block.</p>
+
+        <form id="providerForm" novalidate>
+          <div class="form-group">
+            <label for="providerName">Full Name</label>
+            <input type="text" id="providerName" placeholder="e.g., Suresh Yadav" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="providerPhone">Mobile Number</label>
+              <input type="tel" id="providerPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="providerService">Primary Service</label>
+              <select id="providerService">
+                <option value="Tractor Rental">Tractor Rental</option>
+                <option value="Electrician">Electrician</option>
+                <option value="Plumber">Plumber</option>
+                <option value="Mechanic">Mechanic</option>
+                <option value="Water Tanker">Water Tanker</option>
+                <option value="Agricultural Equipment">Agricultural Equipment</option>
+                <option value="Carpenter">Carpenter</option>
+                <option value="Mason">Mason</option>
+                <option value="Borewell">Borewell</option>
+                <option value="Painter">Painter</option>
+                <option value="Goods Transport">Goods Transport</option>
+                <option value="Drone Spray">Drone Spray</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="providerArea">Village / Block Coverage</label>
+            <input type="text" id="providerArea" placeholder="e.g., Sitapur Block (15 km radius)" required />
+          </div>
+          <p class="form-error" id="providerError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+        </form>
+      </div>
+
+      <div id="providerSuccessView" class="modal-success" hidden>
+        <div class="success-badge" aria-hidden="true">✓</div>
+        <h3>Application Submitted!</h3>
+        <p id="providerSuccessText"></p>
+        <button type="button" class="btn btn-primary btn-block" id="doneProviderBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Auth Modal (Login & Service User Registration) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close authentication dialog">&times;</button>
+
+      <span class="section-eyebrow">Service User Account</span>
+      <h3 id="authModalTitle">Welcome to VillBridge</h3>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button type="button" class="auth-tab active" id="loginTabBtn" role="tab" aria-selected="true">User Login</button>
+        <button type="button" class="auth-tab" id="registerTabBtn" role="tab" aria-selected="false">New User Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginPhone">Registered Mobile Number</label>
+          <input type="tel" id="loginPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required />
+          <small class="field-hint" id="loginPhoneHint"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password / PIN</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password or 4-digit PIN" required />
+        </div>
+
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Login to Account</button>
+        <p class="auth-switch-note">
+          New to VillBridge? <button type="button" class="link-btn" id="switchToRegisterBtn">Create a Service User account</button>
+        </p>
+      </form>
+
+      <!-- Service User Registration Form -->
+      <form id="registerForm" novalidate hidden>
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Ramesh Kumar" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regPhone">Mobile Number</label>
+            <input type="tel" id="regPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" required />
+            <small class="field-hint" id="regPhoneHint"></small>
+          </div>
+          <div class="form-group">
+            <label for="regVillage">Village / Panchayat</label>
+            <input type="text" id="regVillage" placeholder="e.g., Ramgarh" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regUserType">I am registering as</label>
+          <select id="regUserType">
+            <option value="Farmer">Farmer / Farm Owner</option>
+            <option value="Household">Village Household</option>
+            <option value="Shop / Small Business">Shop / Small Business</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regPassword">Create Password / PIN</label>
+            <input type="password" id="regPassword" placeholder="Min. 4 characters" minlength="4" required />
+            <small class="field-hint" id="regPasswordHint"></small>
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Confirm Password</label>
+            <input type="password" id="regConfirmPassword" placeholder="Re-enter password" minlength="4" required />
+            <small class="field-hint" id="regConfirmHint"></small>
+          </div>
+        </div>
+
+        <p class="form-error" id="registerError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Create Service User Account</button>
+        <p class="auth-switch-note">
+          Already registered? <button type="button" class="link-btn" id="switchToLoginBtn">Login here</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Realtime User Bookings Dashboard Modal -->
+  <div class="modal-backdrop profile-portrait-backdrop" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardModalTitle" hidden>
+    <div class="modal-dialog profile-portrait-card booking-portrait-card modal-dialog-wide">
+      <button type="button" class="modal-close" id="closeDashboardModal" aria-label="Close bookings dialog">&times;</button>
+      <span class="section-eyebrow">Live Status</span>
+      <h3 id="dashboardModalTitle">My Service Bookings</h3>
+      <p class="modal-rate" id="dashboardUserMeta"></p>
+
+      <div class="bookings-list" id="bookingsList"></div>
+
+      <div class="bookings-empty" id="bookingsEmpty" hidden>
+        <p>You haven't booked any services yet.</p>
+        <a href="#services" class="btn btn-primary btn-sm" id="browseServicesFromDash">Browse Services</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Booking & Submit Review Modal -->
+  <div class="modal-backdrop profile-portrait-backdrop" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle" hidden>
+    <div class="modal-dialog profile-portrait-card booking-portrait-card modal-dialog-wide">
+      <button type="button" class="modal-close" id="closeTrackModal" aria-label="Close tracking dialog">&times;</button>
+      <span class="section-eyebrow">Booking Tracker</span>
+      <h3 id="trackModalTitle">Track Your Booking</h3>
+      <p class="modal-rate">Enter your Booking Reference ID (e.g., GS-1234) or 10-digit mobile number.</p>
+
+      <form id="trackSearchForm" class="track-search-form" novalidate>
+        <input type="text" id="trackQueryInput" placeholder="Ref ID (GS-XXXX) or 10-digit mobile" required />
+        <button type="submit" class="btn btn-primary btn-sm">Track</button>
+      </form>
+
+      <div class="bookings-list" id="trackResultsList"></div>
+      <div class="bookings-empty" id="trackEmpty" hidden>
+        <p>No booking found matching that Reference ID or mobile number.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit User Profile Modal -->
+  <div class="modal-backdrop profile-portrait-backdrop" id="editUserProfileModal" role="dialog" aria-modal="true" aria-labelledby="editUserProfileTitle" hidden>
+    <div class="modal-dialog profile-portrait-card">
+      <button type="button" class="modal-close" id="closeEditUserProfileModal" aria-label="Close edit profile dialog">&times;</button>
+      <span class="section-eyebrow">My Account</span>
+      <h3 id="editUserProfileTitle">Edit User Profile</h3>
+      <p class="modal-rate">Update your personal details and default village.</p>
+
+      <form id="editUserProfileForm" novalidate>
+        <div class="avatar-upload-row">
+          <div class="avatar-preview" id="editUserAvatarPreview">U</div>
+          <div class="avatar-upload-controls">
+            <label class="file-upload-label">
+              📷 Upload Photo
+              <input type="file" id="editUserPhotoInput" accept="image/*" />
+            </label>
+            <button type="button" class="btn btn-outline btn-sm" id="removeUserPhotoBtn">Remove</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editUserName">Full Name</label>
+          <input type="text" id="editUserName" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editUserPhone">Mobile Number</label>
+            <input type="tel" id="editUserPhone" maxlength="10" inputmode="numeric" required />
+          </div>
+          <div class="form-group">
+            <label for="editUserVillage">Village / Panchayat</label>
+            <input type="text" id="editUserVillage" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editUserType">Account Type</label>
+          <select id="editUserType">
+            <option value="Farmer">Farmer / Farm Owner</option>
+            <option value="Household">Village Household</option>
+            <option value="Shop / Small Business">Shop / Small Business</option>
+          </select>
+        </div>
+
+        <div class="password-change-box">
+          <div class="password-change-header">
+            <div>
+              <strong>🔒 Password &amp; Security</strong>
+              <small>Update your login password or PIN</small>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="toggleUserPasswordBtn" aria-expanded="false">Change Password</button>
+          </div>
+
+          <div class="password-change-fields" id="userPasswordChangeFields" hidden>
+            <div class="form-group">
+              <label for="editUserCurrentPassword">Current Password / PIN</label>
+              <input type="password" id="editUserCurrentPassword" placeholder="Enter current password" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="editUserPassword">New Password / PIN</label>
+                <input type="password" id="editUserPassword" placeholder="Min. 4 characters" minlength="4" />
+                <small class="field-hint" id="editUserPassHint"></small>
+              </div>
+              <div class="form-group">
+                <label for="editUserConfirmPassword">Confirm New Password</label>
+                <input type="password" id="editUserConfirmPassword" placeholder="Re-enter new password" minlength="4" />
+                <small class="field-hint" id="editUserConfirmHint"></small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-error" id="editUserProfileError" role="alert" hidden></p>
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+          <button type="button" class="btn btn-outline btn-block" id="cancelEditUserProfileBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dynamic Login Intro Overlay -->
+  <div class="login-intro-overlay" id="loginIntroOverlay" hidden>
+    <div class="intro-card">
+      <div class="intro-ring-wrap" aria-hidden="true">
+        <span class="intro-ring"></span>
+        <span class="intro-ring intro-ring-2"></span>
+        <div class="intro-emblem">✓</div>
+      </div>
+      <span class="section-eyebrow">VillBridge Connected</span>
+      <h2 id="introGreetingTitle">Welcome to VillBridge!</h2>
+      <p id="introGreetingSub">Your rural services hub is ready.</p>
+      <div class="intro-progress" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="skipIntroBtn">Continue</button>
+    </div>
+  </div>
+
+  <!-- Realtime Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="vb-title.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
