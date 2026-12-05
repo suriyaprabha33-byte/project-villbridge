@@ -28,8 +28,23 @@
       </a>
 
       <div class="header-actions">
-        <a href="provider-register.html" class="btn btn-outline btn-sm">Service Man Registration</a>
-        <a href="provider-dashboard.html" class="btn btn-primary btn-sm">Service Man Dashboard</a>
+        <div class="lang-select-wrap" title="Select Language">
+          <span aria-hidden="true">🌐</span>
+          <select id="languageSelect" class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          </select>
+        </div>
+        <a href="provider-register.html" class="btn btn-outline btn-sm" data-i18n="navProviderRegister">Service Man Registration</a>
+        <a href="provider-dashboard.html" class="btn btn-primary btn-sm" data-i18n="navProviderDashboard">Service Man Dashboard</a>
       </div>
     </div>
   </header>
@@ -42,80 +57,80 @@
           <circle cx="12" cy="7" r="4" />
         </svg>
       </div>
-      <span class="section-eyebrow">Service User Portal</span>
-      <h1>User Login &amp; Registration</h1>
-      <p class="page-sub">Sign in to book tractors, electricians, plumbers, mechanics, and water tankers faster.</p>
+      <span class="section-eyebrow" data-i18n="loginEyebrow">Service User Portal</span>
+      <h1 data-i18n="loginPageTitle">User Login &amp; Registration</h1>
+      <p class="page-sub" data-i18n="loginPageSub">Sign in to book tractors, electricians, plumbers, mechanics, and water tankers faster.</p>
 
       <div class="auth-tabs" role="tablist" aria-label="User authentication tabs">
-        <button type="button" class="auth-tab active" id="pageLoginTab" role="tab" aria-selected="true">User Login</button>
-        <button type="button" class="auth-tab" id="pageRegisterTab" role="tab" aria-selected="false">New User Register</button>
+        <button type="button" class="auth-tab active" id="pageLoginTab" role="tab" aria-selected="true" data-i18n="tabLogin">User Login</button>
+        <button type="button" class="auth-tab" id="pageRegisterTab" role="tab" aria-selected="false" data-i18n="tabRegister">New User Register</button>
       </div>
 
       <!-- User Login Form -->
       <form id="pageLoginForm" novalidate>
         <div class="form-group">
-          <label for="pLoginPhone">Registered Mobile Number</label>
-          <input type="tel" id="pLoginPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required />
+          <label for="pLoginPhone" data-i18n="labelLoginPhone">Registered Mobile Number</label>
+          <input type="tel" id="pLoginPhone" placeholder="10-digit mobile number" data-i18n-placeholder="placeholderMobile10" inputmode="numeric" maxlength="10" required />
           <small class="field-hint" id="pLoginPhoneHint"></small>
         </div>
 
         <div class="form-group">
-          <label for="pLoginPassword">Password / PIN</label>
-          <input type="password" id="pLoginPassword" placeholder="Enter your password or 4-digit PIN" required />
+          <label for="pLoginPassword" data-i18n="labelLoginPass">Password / PIN</label>
+          <input type="password" id="pLoginPassword" placeholder="Enter your password or 4-digit PIN" data-i18n-placeholder="placeholderLoginPass" required />
         </div>
 
         <p class="form-error" id="pLoginError" role="alert" hidden></p>
-        <button type="submit" class="btn btn-primary btn-block">Login to VillBridge</button>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btnLoginSubmit">Login to VillBridge</button>
       </form>
 
       <!-- User Registration Form -->
       <form id="pageRegisterForm" novalidate hidden>
         <div class="form-group">
-          <label for="pRegName">Full Name</label>
-          <input type="text" id="pRegName" placeholder="e.g., Ramesh Kumar" required />
+          <label for="pRegName" data-i18n="labelRegName">Full Name</label>
+          <input type="text" id="pRegName" placeholder="e.g., Ramesh Kumar" data-i18n-placeholder="placeholderRegName" required />
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="pRegPhone">Mobile Number</label>
-            <input type="tel" id="pRegPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" required />
+            <label for="pRegPhone" data-i18n="labelRegPhone">Mobile Number</label>
+            <input type="tel" id="pRegPhone" placeholder="10-digit mobile" data-i18n-placeholder="placeholderRegPhone" inputmode="numeric" maxlength="10" required />
             <small class="field-hint" id="pRegPhoneHint"></small>
           </div>
           <div class="form-group">
-            <label for="pRegVillage">Village / Panchayat</label>
-            <input type="text" id="pRegVillage" placeholder="e.g., Ramgarh" required />
+            <label for="pRegVillage" data-i18n="labelRegVillage">Village / Panchayat</label>
+            <input type="text" id="pRegVillage" placeholder="e.g., Ramgarh" data-i18n-placeholder="placeholderRegVillage" required />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="pRegType">Account Type</label>
+          <label for="pRegType" data-i18n="labelRegType">Account Type</label>
           <select id="pRegType">
-            <option value="Farmer">Farmer / Farm Owner</option>
-            <option value="Household">Village Household</option>
-            <option value="Shop / Small Business">Shop / Small Business</option>
+            <option value="Farmer" data-i18n="optFarmer">Farmer / Farm Owner</option>
+            <option value="Household" data-i18n="optHousehold">Village Household</option>
+            <option value="Shop / Small Business" data-i18n="optBusiness">Shop / Small Business</option>
           </select>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="pRegPass">Create Password / PIN</label>
-            <input type="password" id="pRegPass" placeholder="Min. 4 characters" minlength="4" required />
+            <label for="pRegPass" data-i18n="labelRegPass">Create Password / PIN</label>
+            <input type="password" id="pRegPass" placeholder="Min. 4 characters" data-i18n-placeholder="placeholderRegPass" minlength="4" required />
             <small class="field-hint" id="pRegPassHint"></small>
           </div>
           <div class="form-group">
-            <label for="pRegConfirm">Confirm Password</label>
-            <input type="password" id="pRegConfirm" placeholder="Re-enter password" minlength="4" required />
+            <label for="pRegConfirm" data-i18n="labelRegConfirm">Confirm Password</label>
+            <input type="password" id="pRegConfirm" placeholder="Re-enter password" data-i18n-placeholder="placeholderRegConfirm" minlength="4" required />
             <small class="field-hint" id="pRegConfirmHint"></small>
           </div>
         </div>
 
         <p class="form-error" id="pRegError" role="alert" hidden></p>
-        <button type="submit" class="btn btn-primary btn-block">Create User Account</button>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btnRegSubmit">Create User Account</button>
       </form>
 
       <p class="auth-switch-note">
-        Are you a Tractor Owner, Electrician, Plumber, or Mechanic?
-        <a href="provider-register.html" class="link-btn">Register as Service Man</a>
+        <span data-i18n="switchPrompt">Are you a Tractor Owner, Electrician, Plumber, or Mechanic?</span>
+        <a href="provider-register.html" class="link-btn" data-i18n="switchLink">Register as Service Man</a>
       </p>
     </section>
   </main>
@@ -126,6 +141,444 @@
   <script>
     const USERS_KEY = "villbridge_users";
     const CURRENT_USER_KEY = "villbridge_current_user";
+    const LANG_KEY = "villbridge_lang";
+
+    const LOGIN_TRANSLATIONS = {
+      en: {
+        pageTitle: "User Login & Registration — VillBridge",
+        navProviderRegister: "Service Man Registration",
+        navProviderDashboard: "Service Man Dashboard",
+        loginEyebrow: "Service User Portal",
+        loginPageTitle: "User Login & Registration",
+        loginPageSub: "Sign in to book tractors, electricians, plumbers, mechanics, and water tankers faster.",
+        tabLogin: "User Login",
+        tabRegister: "New User Register",
+        labelLoginPhone: "Registered Mobile Number",
+        placeholderMobile10: "10-digit mobile number",
+        labelLoginPass: "Password / PIN",
+        placeholderLoginPass: "Enter your password or 4-digit PIN",
+        btnLoginSubmit: "Login to VillBridge",
+        labelRegName: "Full Name",
+        placeholderRegName: "e.g., Ramesh Kumar",
+        labelRegPhone: "Mobile Number",
+        placeholderRegPhone: "10-digit mobile",
+        labelRegVillage: "Village / Panchayat",
+        placeholderRegVillage: "e.g., Ramgarh",
+        labelRegType: "Account Type",
+        optFarmer: "Farmer / Farm Owner",
+        optHousehold: "Village Household",
+        optBusiness: "Shop / Small Business",
+        labelRegPass: "Create Password / PIN",
+        placeholderRegPass: "Min. 4 characters",
+        labelRegConfirm: "Confirm Password",
+        placeholderRegConfirm: "Re-enter password",
+        btnRegSubmit: "Create User Account",
+        switchPrompt: "Are you a Tractor Owner, Electrician, Plumber, or Mechanic?",
+        switchLink: "Register as Service Man",
+        hintPhoneValid: "✓ Valid 10-digit mobile number",
+        hintPhoneNeed: "{n} more digit(s) needed",
+        hintPassGood: "✓ Password length looks good",
+        hintPassMin: "Minimum 4 characters required",
+        hintPassMatch: "✓ Passwords match",
+        hintPassMismatch: "Passwords do not match",
+        errLoginMissing: "Please enter your 10-digit mobile number and password.",
+        errLoginInvalid: "Invalid mobile number or password.",
+        errRegInvalid: "Please fill all fields with a valid 10-digit mobile number and matching password (min 4 chars).",
+        errRegExists: "Mobile number is already registered. Please login.",
+        toastLangChanged: "Language changed to {lang}"
+      },
+      hi: {
+        pageTitle: "यूज़र लॉगिन और पंजीकरण — VillBridge",
+        navProviderRegister: "सर्विस मैन पंजीकरण",
+        navProviderDashboard: "सर्विस मैन डैशबोर्ड",
+        loginEyebrow: "सेवा उपयोगकर्ता पोर्टल",
+        loginPageTitle: "यूज़र लॉगिन और पंजीकरण",
+        loginPageSub: "ट्रैक्टर, इलेक्ट्रीशियन, प्लंबर, मैकेनिक और पानी के टैंकर तेज़ी से बुक करने के लिए साइन इन करें।",
+        tabLogin: "यूज़र लॉगिन",
+        tabRegister: "नया यूज़र पंजीकरण",
+        labelLoginPhone: "पंजीकृत मोबाइल नंबर",
+        placeholderMobile10: "10 अंकों का मोबाइल नंबर",
+        labelLoginPass: "पासवर्ड / पिन",
+        placeholderLoginPass: "अपना पासवर्ड या 4 अंकों का पिन दर्ज करें",
+        btnLoginSubmit: "VillBridge में लॉगिन करें",
+        labelRegName: "पूरा नाम",
+        placeholderRegName: "जैसे, रमेश कुमार",
+        labelRegPhone: "मोबाइल नंबर",
+        placeholderRegPhone: "10 अंकों का मोबाइल",
+        labelRegVillage: "गाँव / पंचायत",
+        placeholderRegVillage: "जैसे, रामगढ़",
+        labelRegType: "खाते का प्रकार",
+        optFarmer: "किसान / खेत मालिक",
+        optHousehold: "गाँव का परिवार",
+        optBusiness: "दुकान / छोटा व्यवसाय",
+        labelRegPass: "पासवर्ड / पिन बनाएं",
+        placeholderRegPass: "न्यूनतम 4 अक्षर",
+        labelRegConfirm: "पासवर्ड की पुष्टि करें",
+        placeholderRegConfirm: "पासवर्ड फिर से दर्ज करें",
+        btnRegSubmit: "यूज़र खाता बनाएं",
+        switchPrompt: "क्या आप ट्रैक्टर मालिक, इलेक्ट्रीशियन, प्लंबर या मैकेनिक हैं?",
+        switchLink: "सर्विस मैन के रूप में पंजीकरण करें",
+        hintPhoneValid: "✓ मान्य 10 अंकों का मोबाइल नंबर",
+        hintPhoneNeed: "{n} और अंक आवश्यक हैं",
+        hintPassGood: "✓ पासवर्ड की लंबाई सही है",
+        hintPassMin: "न्यूनतम 4 अक्षर आवश्यक हैं",
+        hintPassMatch: "✓ पासवर्ड मेल खाते हैं",
+        hintPassMismatch: "पासवर्ड मेल नहीं खाते",
+        errLoginMissing: "कृपया अपना 10 अंकों का मोबाइल नंबर और पासवर्ड दर्ज करें।",
+        errLoginInvalid: "अमान्य मोबाइल नंबर या पासवर्ड।",
+        errRegInvalid: "कृपया सभी फ़ील्ड सही 10 अंकों के मोबाइल नंबर और मेल खाते पासवर्ड (न्यूनतम 4 अक्षर) के साथ भरें।",
+        errRegExists: "मोबाइल नंबर पहले से पंजीकृत है। कृपया लॉगिन करें।",
+        toastLangChanged: "भाषा बदलकर {lang} कर दी गई"
+      },
+      te: {
+        pageTitle: "వినియోగదారు లాగిన్ & నమోదు — VillBridge",
+        navProviderRegister: "సర్వీస్ మ్యాన్ నమోదు",
+        navProviderDashboard: "సర్వీస్ మ్యాన్ డాష్‌బోర్డ్",
+        loginEyebrow: "సేవా వినియోగదారు పోర్టల్",
+        loginPageTitle: "వినియోగదారు లాగిన్ & నమోదు",
+        loginPageSub: "ట్రాక్టర్లు, ఎలక్ట్రీషియన్లు, ప్లంబర్లు, మెకానిక్లు మరియు నీటి ట్యాంకర్లను వేగంగా బుక్ చేయడానికి సైన్ ఇన్ చేయండి.",
+        tabLogin: "వినియోగదారు లాగిన్",
+        tabRegister: "కొత్త వినియోగదారు నమోదు",
+        labelLoginPhone: "నమోదిత మొబైల్ నంబర్",
+        placeholderMobile10: "10-అంకెల మొబైల్ నంబర్",
+        labelLoginPass: "పాస్‌వర్డ్ / పిన్",
+        placeholderLoginPass: "మీ పాస్‌వర్డ్ లేదా 4-అంకెల పిన్ నమోదు చేయండి",
+        btnLoginSubmit: "VillBridge లో లాగిన్ అవ్వండి",
+        labelRegName: "పూర్తి పేరు",
+        placeholderRegName: "ఉదా., రమేష్ కుమార్",
+        labelRegPhone: "మొబైల్ నంబర్",
+        placeholderRegPhone: "10-అంకెల మొబైల్",
+        labelRegVillage: "గ్రామం / పంచాయతీ",
+        placeholderRegVillage: "ఉదా., రాంగఢ్",
+        labelRegType: "ఖాతా రకం",
+        optFarmer: "రైతు / పొలం యజమాని",
+        optHousehold: "గ్రామ కుటుంబం",
+        optBusiness: "దుకాణం / చిన్న వ్యాపారం",
+        labelRegPass: "పాస్‌వర్డ్ / పిన్ సృష్టించండి",
+        placeholderRegPass: "కనీసం 4 అక్షరాలు",
+        labelRegConfirm: "పాస్‌వర్డ్ నిర్ధారించండి",
+        placeholderRegConfirm: "పాస్‌వర్డ్ మళ్లీ నమోదు చేయండి",
+        btnRegSubmit: "వినియోగదారు ఖాతా సృష్టించండి",
+        switchPrompt: "మీరు ట్రాక్టర్ యజమాని, ఎలక్ట్రీషియన్, ప్లంబర్ లేదా మెకానిక్ నా?",
+        switchLink: "సర్వీస్ మ్యాన్‌గా నమోదు చేయండి",
+        hintPhoneValid: "✓ సరైన 10-అంకెల మొబైల్ నంబర్",
+        hintPhoneNeed: "మరో {n} అంకె(లు) అవసరం",
+        hintPassGood: "✓ పాస్‌వర్డ్ పొడవు బాగుంది",
+        hintPassMin: "కనీసం 4 అక్షరాలు అవసరం",
+        hintPassMatch: "✓ పాస్‌వర్డ్‌లు సరిపోలాయి",
+        hintPassMismatch: "పాస్‌వర్డ్‌లు సరిపోలలేదు",
+        errLoginMissing: "దయచేసి మీ 10-అంకెల మొబైల్ నంబర్ మరియు పాస్‌వర్డ్ నమోదు చేయండి.",
+        errLoginInvalid: "చెల్లని మొబైల్ నంబర్ లేదా పాస్‌వర్డ్.",
+        errRegInvalid: "దయచేసి సరైన 10-అంకెల మొబైల్ నంబర్ మరియు సరిపోలే పాస్‌వర్డ్ (కనీసం 4 అక్షరాలు) తో అన్ని ఫీల్డ్‌లను పూరించండి.",
+        errRegExists: "మొబైల్ నంబర్ ఇప్పటికే నమోదైంది. దయచేసి లాగిన్ చేయండి.",
+        toastLangChanged: "భాష {lang} కు మార్చబడింది"
+      },
+      or: {
+        pageTitle: "ୟୁଜର୍ ଲଗଇନ୍ ଏବଂ ପଞ୍ଜୀକରଣ — VillBridge",
+        navProviderRegister: "ସର୍ଭିସ୍ ମ୍ୟାନ୍ ପଞ୍ଜୀକରଣ",
+        navProviderDashboard: "ସର୍ଭିସ୍ ମ୍ୟାନ୍ ଡ୍ୟାସବୋର୍ଡ",
+        loginEyebrow: "ସେବା ବ୍ୟବହାରକାରୀ ପୋର୍ଟାଲ୍",
+        loginPageTitle: "ୟୁଜର୍ ଲଗଇନ୍ ଏବଂ ପଞ୍ଜୀକରଣ",
+        loginPageSub: "ଟ୍ରାକ୍ଟର, ଇଲେକ୍ଟ୍ରିସିଆନ୍, ପ୍ଲମ୍ବର, ମେକାନିକ୍ ଏବଂ ପାଣି ଟ୍ୟାଙ୍କର ଶୀଘ୍ର ବୁକ୍ କରିବାକୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
+        tabLogin: "ୟୁଜର୍ ଲଗଇନ୍",
+        tabRegister: "ନୂଆ ୟୁଜର୍ ପଞ୍ଜୀକରଣ",
+        labelLoginPhone: "ପଞ୍ଜୀକୃତ ମୋବାଇଲ୍ ନମ୍ବର",
+        placeholderMobile10: "10 ଅଙ୍କ ବିଶିଷ୍ଟ ମୋବାଇଲ୍ ନମ୍ବର",
+        labelLoginPass: "ପାସୱାର୍ଡ / ପିନ୍",
+        placeholderLoginPass: "ଆପଣଙ୍କ ପାସୱାର୍ଡ କିମ୍ବା 4 ଅଙ୍କର ପିନ୍ ଦିଅନ୍ତୁ",
+        btnLoginSubmit: "VillBridge ରେ ଲଗଇନ୍ କରନ୍ତୁ",
+        labelRegName: "ପୂର୍ଣ୍ଣ ନାମ",
+        placeholderRegName: "ଯଥା, ରମେଶ କୁମାର",
+        labelRegPhone: "ମୋବାଇଲ୍ ନମ୍ବର",
+        placeholderRegPhone: "10 ଅଙ୍କର ମୋବାଇଲ୍",
+        labelRegVillage: "ଗାଁ / ପଞ୍ଚାୟତ",
+        placeholderRegVillage: "ଯଥା, ରାମଗଡ଼",
+        labelRegType: "ଖାତା ପ୍ରକାର",
+        optFarmer: "ଚାଷୀ / ଜମି ମାଲିକ",
+        optHousehold: "ଗାଁ ପରିବାର",
+        optBusiness: "ଦୋକାନ / କ୍ଷୁଦ୍ର ବ୍ୟବସାୟ",
+        labelRegPass: "ପାସୱାର୍ଡ / ପିନ୍ ତିଆରି କରନ୍ତୁ",
+        placeholderRegPass: "ସର୍ବନିମ୍ନ 4 ଅକ୍ଷର",
+        labelRegConfirm: "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ",
+        placeholderRegConfirm: "ପାସୱାର୍ଡ ପୁଣି ଲେଖନ୍ତୁ",
+        btnRegSubmit: "ୟୁଜର୍ ଖାତା ତିଆରି କରନ୍ତୁ",
+        switchPrompt: "ଆପଣ ଜଣେ ଟ୍ରାକ୍ଟର ମାଲିକ, ଇଲେକ୍ଟ୍ରିସିଆନ୍, ପ୍ଲମ୍ବର କିମ୍ବା ମେକାନିକ୍ କି?",
+        switchLink: "ସର୍ଭିସ୍ ମ୍ୟାନ୍ ଭାବେ ପଞ୍ଜୀକରଣ କରନ୍ତୁ",
+        hintPhoneValid: "✓ ବୈଧ 10 ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର",
+        hintPhoneNeed: "ଆଉ {n}ଟି ଅଙ୍କ ଆବଶ୍ୟକ",
+        hintPassGood: "✓ ପାସୱାର୍ଡ ଲମ୍ବ ଠିକ୍ ଅଛି",
+        hintPassMin: "ସର୍ବନିମ୍ନ 4 ଅକ୍ଷର ଆବଶ୍ୟକ",
+        hintPassMatch: "✓ ପାସୱାର୍ଡ ମେଳ ଖାଉଛି",
+        hintPassMismatch: "ପାସୱାର୍ଡ ମେଳ ଖାଉନାହିଁ",
+        errLoginMissing: "ଦୟାକରି ଆପଣଙ୍କ 10 ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ଏବଂ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।",
+        errLoginInvalid: "ଅବୈଧ ମୋବାଇଲ୍ ନମ୍ବର କିମ୍ବା ପାସୱାର୍ଡ।",
+        errRegInvalid: "ଦୟାକରି ବୈଧ 10 ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ଏବଂ ମେଳ ଖାଉଥିବା ପାସୱାର୍ଡ (ସର୍ବନିମ୍ନ 4 ଅକ୍ଷର) ସହିତ ସମସ୍ତ କ୍ଷେତ୍ର ପୂରଣ କରନ୍ତୁ।",
+        errRegExists: "ମୋବାଇଲ୍ ନମ୍ବର ପୂର୍ବରୁ ପଞ୍ଜୀକୃତ ଅଛି। ଦୟାକରି ଲଗଇନ୍ କରନ୍ତୁ।",
+        toastLangChanged: "ଭାଷା {lang} କୁ ପରିବର୍ତ୍ତନ କରାଗଲା"
+      },
+      bn: {
+        pageTitle: "ইউজার লগইন ও নিবন্ধন — VillBridge",
+        navProviderRegister: "সার্ভিস ম্যান নিবন্ধন",
+        navProviderDashboard: "সার্ভিস ম্যান ড্যাশবোর্ড",
+        loginEyebrow: "সেবা ব্যবহারকারী পোর্টাল",
+        loginPageTitle: "ইউজার লগইন ও নিবন্ধন",
+        loginPageSub: "ট্রাক্টর, ইলেকট্রিশিয়ান, প্লাম্বার, মেকানিক এবং জলের ট্যাঙ্কার দ্রুত বুক করতে সাইন ইন করুন।",
+        tabLogin: "ইউজার লগইন",
+        tabRegister: "নতুন ইউজার নিবন্ধন",
+        labelLoginPhone: "নিবন্ধিত মোবাইল নম্বর",
+        placeholderMobile10: "১০-অঙ্কের মোবাইল নম্বর",
+        labelLoginPass: "পাসওয়ার্ড / পিন",
+        placeholderLoginPass: "আপনার পাসওয়ার্ড বা ৪-অঙ্কের পিন লিখুন",
+        btnLoginSubmit: "VillBridge-এ লগইন করুন",
+        labelRegName: "পুরো নাম",
+        placeholderRegName: "যেমন, রমেশ কুমার",
+        labelRegPhone: "মোবাইল নম্বর",
+        placeholderRegPhone: "১০-অঙ্কের মোবাইল",
+        labelRegVillage: "গ্রাম / পঞ্চায়েত",
+        placeholderRegVillage: "যেমন, রামগড়",
+        labelRegType: "অ্যাকাউন্টের ধরন",
+        optFarmer: "কৃষক / জমির মালিক",
+        optHousehold: "গ্রামের পরিবার",
+        optBusiness: "দোকান / ছোট ব্যবসা",
+        labelRegPass: "পাসওয়ার্ড / পিন তৈরি করুন",
+        placeholderRegPass: "কমপক্ষে ৪ অক্ষর",
+        labelRegConfirm: "পাসওয়ার্ড নিশ্চিত করুন",
+        placeholderRegConfirm: "পাসওয়ার্ড পুনরায় লিখুন",
+        btnRegSubmit: "ইউজার অ্যাকাউন্ট তৈরি করুন",
+        switchPrompt: "আপনি কি ট্রাক্টর মালিক, ইলেকট্রিশিয়ান, প্লাম্বার বা মেকানিক?",
+        switchLink: "সার্ভিস ম্যান হিসেবে নিবন্ধন করুন",
+        hintPhoneValid: "✓ বৈধ ১০-অঙ্কের মোবাইল নম্বর",
+        hintPhoneNeed: "আরও {n}টি অঙ্ক প্রয়োজন",
+        hintPassGood: "✓ পাসওয়ার্ডের দৈর্ঘ্য ঠিক আছে",
+        hintPassMin: "কমপক্ষে ৪টি অক্ষর প্রয়োজন",
+        hintPassMatch: "✓ পাসওয়ার্ড মিলেছে",
+        hintPassMismatch: "পাসওয়ার্ড মিলছে না",
+        errLoginMissing: "অনুগ্রহ করে আপনার ১০-অঙ্কের মোবাইল নম্বর ও পাসওয়ার্ড দিন।",
+        errLoginInvalid: "অবৈধ মোবাইল নম্বর বা পাসওয়ার্ড।",
+        errRegInvalid: "অনুগ্রহ করে বৈধ ১০-অঙ্কের মোবাইল নম্বর এবং মিল থাকা পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর) সহ সব ঘর পূরণ করুন।",
+        errRegExists: "মোবাইল নম্বর ইতিমধ্যেই নিবন্ধিত। অনুগ্রহ করে লগইন করুন।",
+        toastLangChanged: "ভাষা পরিবর্তন করে {lang} করা হয়েছে"
+      },
+      mr: {
+        pageTitle: "युझर लॉगिन आणि नोंदणी — VillBridge",
+        navProviderRegister: "सर्व्हिस मॅन नोंदणी",
+        navProviderDashboard: "सर्व्हिस मॅन डॅशबोर्ड",
+        loginEyebrow: "सेवा वापरकर्ता पोर्टल",
+        loginPageTitle: "युझर लॉगिन आणि नोंदणी",
+        loginPageSub: "ट्रॅक्टर, इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि पाण्याचे टँकर जलद बुक करण्यासाठी साइन इन करा.",
+        tabLogin: "युझर लॉगिन",
+        tabRegister: "नवीन युझर नोंदणी",
+        labelLoginPhone: "नोंदणीकृत मोबाईल नंबर",
+        placeholderMobile10: "10-अंकी मोबाईल नंबर",
+        labelLoginPass: "पासवर्ड / पिन",
+        placeholderLoginPass: "तुमचा पासवर्ड किंवा 4-अंकी पिन टाका",
+        btnLoginSubmit: "VillBridge मध्ये लॉगिन करा",
+        labelRegName: "पूर्ण नाव",
+        placeholderRegName: "उदा., रमेश कुमार",
+        labelRegPhone: "मोबाईल नंबर",
+        placeholderRegPhone: "10-अंकी मोबाईल",
+        labelRegVillage: "गाव / पंचायत",
+        placeholderRegVillage: "उदा., रामगड",
+        labelRegType: "खात्याचा प्रकार",
+        optFarmer: "शेतकरी / शेतमालक",
+        optHousehold: "गावातील कुटुंब",
+        optBusiness: "दुकान / छोटा व्यवसाय",
+        labelRegPass: "पासवर्ड / पिन तयार करा",
+        placeholderRegPass: "किमान 4 अक्षरे",
+        labelRegConfirm: "पासवर्डची खात्री करा",
+        placeholderRegConfirm: "पासवर्ड पुन्हा टाका",
+        btnRegSubmit: "युझर खाते तयार करा",
+        switchPrompt: "तुम्ही ट्रॅक्टर मालक, इलेक्ट्रिशियन, प्लंबर किंवा मेकॅनिक आहात का?",
+        switchLink: "सर्व्हिस मॅन म्हणून नोंदणी करा",
+        hintPhoneValid: "✓ वैध 10-अंकी मोबाईल नंबर",
+        hintPhoneNeed: "आणखी {n} अंक आवश्यक",
+        hintPassGood: "✓ पासवर्ड लांबी योग्य आहे",
+        hintPassMin: "किमान 4 अक्षरे आवश्यक",
+        hintPassMatch: "✓ पासवर्ड जुळले",
+        hintPassMismatch: "पासवर्ड जुळत नाहीत",
+        errLoginMissing: "कृपया तुमचा 10-अंकी मोबाईल नंबर आणि पासवर्ड टाका.",
+        errLoginInvalid: "अवैध मोबाईल नंबर किंवा पासवर्ड.",
+        errRegInvalid: "कृपया वैध 10-अंकी मोबाईल नंबर आणि जुळणारा पासवर्ड (किमान 4 अक्षरे) सह सर्व माहिती भरा.",
+        errRegExists: "मोबाईल नंबर आधीच नोंदणीकृत आहे. कृपया लॉगिन करा.",
+        toastLangChanged: "भाषा {lang} वर बदलली"
+      },
+      ta: {
+        pageTitle: "பயனர் உள்நுழைவு & பதிவு — VillBridge",
+        navProviderRegister: "சேவையாளர் பதிவு",
+        navProviderDashboard: "சேவையாளர் டாஷ்போர்டு",
+        loginEyebrow: "சேவை பயனர் தளம்",
+        loginPageTitle: "பயனர் உள்நுழைவு & பதிவு",
+        loginPageSub: "டிராக்டர், எலக்ட்ரீஷியன், பிளம்பர், மெக்கானிக் மற்றும் தண்ணீர் டேங்கர்களை விரைவாக முன்பதிவு செய்ய உள்நுழையவும்.",
+        tabLogin: "பயனர் உள்நுழைவு",
+        tabRegister: "புதிய பயனர் பதிவு",
+        labelLoginPhone: "பதிவுசெய்யப்பட்ட மொபைல் எண்",
+        placeholderMobile10: "10-இலக்க மொபைல் எண்",
+        labelLoginPass: "கடவுச்சொல் / பின்",
+        placeholderLoginPass: "உங்கள் கடவுச்சொல் அல்லது 4-இலக்க பின் உள்ளிடவும்",
+        btnLoginSubmit: "VillBridge-ல் உள்நுழையவும்",
+        labelRegName: "முழு பெயர்",
+        placeholderRegName: "எ.கா., ரமேஷ் குமார்",
+        labelRegPhone: "மொபைல் எண்",
+        placeholderRegPhone: "10-இலக்க மொபைல்",
+        labelRegVillage: "கிராமம் / பஞ்சாயத்து",
+        placeholderRegVillage: "எ.கா., ராம்கர்",
+        labelRegType: "கணக்கு வகை",
+        optFarmer: "விவசாயி / நில உரிமையாளர்",
+        optHousehold: "கிராம குடும்பம்",
+        optBusiness: "கடை / சிறு தொழில்",
+        labelRegPass: "கடவுச்சொல் / பின் உருவாக்கவும்",
+        placeholderRegPass: "குறைந்தது 4 எழுத்துகள்",
+        labelRegConfirm: "கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+        placeholderRegConfirm: "கடவுச்சொல்லை மீண்டும் உள்ளிடவும்",
+        btnRegSubmit: "பயனர் கணக்கை உருவாக்கவும்",
+        switchPrompt: "நீங்கள் டிராக்டர் உரிமையாளர், எலக்ட்ரீஷியன், பிளம்பர் அல்லது மெக்கானிக்கா?",
+        switchLink: "சேவையாளராக பதிவு செய்யவும்",
+        hintPhoneValid: "✓ சரியான 10-இலக்க மொபைல் எண்",
+        hintPhoneNeed: "மேலும் {n} இலக்கங்கள் தேவை",
+        hintPassGood: "✓ கடவுச்சொல் நீளம் சரியாக உள்ளது",
+        hintPassMin: "குறைந்தது 4 எழுத்துகள் தேவை",
+        hintPassMatch: "✓ கடவுச்சொற்கள் பொருந்துகின்றன",
+        hintPassMismatch: "கடவுச்சொற்கள் பொருந்தவில்லை",
+        errLoginMissing: "தயவுசெய்து உங்கள் 10-இலக்க மொபைல் எண் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.",
+        errLoginInvalid: "தவறான மொபைல் எண் அல்லது கடவுச்சொல்.",
+        errRegInvalid: "சரியான 10-இலக்க மொபைல் எண் மற்றும் பொருந்தும் கடவுச்சொல்லுடன் (குறைந்தது 4 எழுத்துகள்) அனைத்து புலங்களையும் நிரப்பவும்.",
+        errRegExists: "மொபைல் எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. உள்நுழையவும்.",
+        toastLangChanged: "மொழி {lang} ஆக மாற்றப்பட்டது"
+      },
+      kn: {
+        pageTitle: "ಬಳಕೆದಾರ ಲಾಗಿನ್ ಮತ್ತು ನೋಂದಣಿ — VillBridge",
+        navProviderRegister: "ಸೇವಾ ಪೂರೈಕೆದಾರ ನೋಂದಣಿ",
+        navProviderDashboard: "ಸೇವಾ ಪೂರೈಕೆದಾರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+        loginEyebrow: "ಸೇವಾ ಬಳಕೆದಾರ ಪೋರ್ಟಲ್",
+        loginPageTitle: "ಬಳಕೆದಾರ ಲಾಗಿನ್ ಮತ್ತು ನೋಂದಣಿ",
+        loginPageSub: "ಟ್ರ್ಯಾಕ್ಟರ್, ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್, ಮೆಕ್ಯಾನಿಕ್ ಮತ್ತು ನೀರಿನ ಟ್ಯಾಂಕರ್‌ಗಳನ್ನು ವೇಗವಾಗಿ ಬುಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+        tabLogin: "ಬಳಕೆದಾರ ಲಾಗಿನ್",
+        tabRegister: "ಹೊಸ ಬಳಕೆದಾರ ನೋಂದಣಿ",
+        labelLoginPhone: "ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        placeholderMobile10: "10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        labelLoginPass: "ಪಾಸ್‌ವರ್ಡ್ / ಪಿನ್",
+        placeholderLoginPass: "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ 4-ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ",
+        btnLoginSubmit: "VillBridge ಗೆ ಲಾಗಿನ್ ಮಾಡಿ",
+        labelRegName: "ಪೂರ್ಣ ಹೆಸರು",
+        placeholderRegName: "ಉದಾ., ರಮೇಶ್ ಕುಮಾರ್",
+        labelRegPhone: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        placeholderRegPhone: "10-ಅಂಕಿಯ ಮೊಬೈಲ್",
+        labelRegVillage: "ಗ್ರಾಮ / ಪಂಚಾಯತಿ",
+        placeholderRegVillage: "ಉದಾ., ರಾಮಗಢ",
+        labelRegType: "ಖಾತೆಯ ಪ್ರಕಾರ",
+        optFarmer: "ರೈತ / ಜಮೀನು ಮಾಲೀಕ",
+        optHousehold: "ಗ್ರಾಮದ ಕುಟುಂಬ",
+        optBusiness: "ಅಂಗಡಿ / ಸಣ್ಣ ವ್ಯಾಪಾರ",
+        labelRegPass: "ಪಾಸ್‌ವರ್ಡ್ / ಪಿನ್ ರಚಿಸಿ",
+        placeholderRegPass: "ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳು",
+        labelRegConfirm: "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+        placeholderRegConfirm: "ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ",
+        btnRegSubmit: "ಬಳಕೆದಾರ ಖಾತೆ ರಚಿಸಿ",
+        switchPrompt: "ನೀವು ಟ್ರ್ಯಾಕ್ಟರ್ ಮಾಲೀಕರು, ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್ ಅಥವಾ ಮೆಕ್ಯಾನಿಕ್ ಆಗಿದ್ದೀರಾ?",
+        switchLink: "ಸೇವಾ ಪೂರೈಕೆದಾರರಾಗಿ ನೋಂದಾಯಿಸಿ",
+        hintPhoneValid: "✓ ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        hintPhoneNeed: "ಇನ್ನೂ {n} ಅಂಕಿ(ಗಳು) ಬೇಕು",
+        hintPassGood: "✓ ಪಾಸ್‌ವರ್ಡ್ ಉದ್ದ ಸರಿಯಾಗಿದೆ",
+        hintPassMin: "ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳು ಅಗತ್ಯವಿದೆ",
+        hintPassMatch: "✓ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತವೆ",
+        hintPassMismatch: "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ",
+        errLoginMissing: "ದಯವಿಟ್ಟು ನಿಮ್ಮ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.",
+        errLoginInvalid: "ಅಮಾನ್ಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್.",
+        errRegInvalid: "ದಯವಿಟ್ಟು ಮಾನ್ಯ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಹೊಂದಾಣಿಕೆಯ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 4 ಅಕ್ಷರ) ದೊಂದಿಗೆ ಎಲ್ಲಾ ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.",
+        errRegExists: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿದೆ. ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.",
+        toastLangChanged: "ಭಾಷೆಯನ್ನು {lang} ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ"
+      },
+      gu: {
+        pageTitle: "યુઝર લોગિન અને નોંધણી — VillBridge",
+        navProviderRegister: "સર્વિસ મેન નોંધણી",
+        navProviderDashboard: "સર્વિસ મેન ડેશબોર્ડ",
+        loginEyebrow: "સેવા વપરાશકર્તા પોર્ટલ",
+        loginPageTitle: "યુઝર લોગિન અને નોંધણી",
+        loginPageSub: "ટ્રેક્ટર, ઇલેક્ટ્રિશિયન, પ્લમ્બર, મિકેનિક અને પાણીના ટેન્કર ઝડપથી બુક કરવા સાઇન ઇન કરો.",
+        tabLogin: "યુઝર લોગિન",
+        tabRegister: "નવો યુઝર નોંધણી",
+        labelLoginPhone: "નોંધાયેલ મોબાઇલ નંબર",
+        placeholderMobile10: "10-અંકનો મોબાઇલ નંબર",
+        labelLoginPass: "પાસવર્ડ / પિન",
+        placeholderLoginPass: "તમારો પાસવર્ડ અથવા 4-અંકનો પિન દાખલ કરો",
+        btnLoginSubmit: "VillBridge માં લોગિન કરો",
+        labelRegName: "પૂરું નામ",
+        placeholderRegName: "દા.ત., રમેશ કુમાર",
+        labelRegPhone: "મોબાઇલ નંબર",
+        placeholderRegPhone: "10-અંકનો મોબાઇલ",
+        labelRegVillage: "ગામ / પંચાયત",
+        placeholderRegVillage: "દા.ત., રામગઢ",
+        labelRegType: "ખાતાનો પ્રકાર",
+        optFarmer: "ખેડૂત / ખેતર માલિક",
+        optHousehold: "ગામનું કુટુંબ",
+        optBusiness: "દુકાન / નાનો વ્યવસાય",
+        labelRegPass: "પાસવર્ડ / પિન બનાવો",
+        placeholderRegPass: "ઓછામાં ઓછા 4 અક્ષરો",
+        labelRegConfirm: "પાસવર્ડની પુષ્ટિ કરો",
+        placeholderRegConfirm: "પાસવર્ડ ફરીથી દાખલ કરો",
+        btnRegSubmit: "યુઝર ખાતું બનાવો",
+        switchPrompt: "શું તમે ટ્રેક્ટર માલિક, ઇલેક્ટ્રિશિયન, પ્લમ્બર અથવા મિકેનિક છો?",
+        switchLink: "સર્વિસ મેન તરીકે નોંધણી કરો",
+        hintPhoneValid: "✓ માન્ય 10-અંકનો મોબાઇલ નંબર",
+        hintPhoneNeed: "વધુ {n} અંક(ઓ) જરૂરી છે",
+        hintPassGood: "✓ પાસવર્ડની લંબાઈ બરાબર છે",
+        hintPassMin: "ઓછામાં ઓછા 4 અક્ષરો જરૂરી છે",
+        hintPassMatch: "✓ પાસવર્ડ મેળ ખાય છે",
+        hintPassMismatch: "પાસવર્ડ મેળ ખાતા નથી",
+        errLoginMissing: "કૃપા કરીને તમારો 10-અંકનો મોબાઇલ નંબર અને પાસવર્ડ દાખલ કરો.",
+        errLoginInvalid: "અમાન્ય મોબાઇલ નંબર અથવા પાસવર્ડ.",
+        errRegInvalid: "કૃપા કરીને માન્ય 10-અંકના મોબાઇલ નંબર અને મેળ ખાતા પાસવર્ડ (ઓછામાં ઓછા 4 અક્ષરો) સાથે બધી વિગતો ભરો.",
+        errRegExists: "મોબાઇલ નંબર પહેલેથી નોંધાયેલ છે. કૃપા કરીને લોગિન કરો.",
+        toastLangChanged: "ભાષા બદલીને {lang} કરવામાં આવી"
+      },
+      pa: {
+        pageTitle: "ਯੂਜ਼ਰ ਲੌਗਇਨ ਅਤੇ ਰਜਿਸਟ੍ਰੇਸ਼ਨ — VillBridge",
+        navProviderRegister: "ਸਰਵਿਸ ਮੈਨ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+        navProviderDashboard: "ਸਰਵਿਸ ਮੈਨ ਡੈਸ਼ਬੋਰਡ",
+        loginEyebrow: "ਸੇਵਾ ਵਰਤੋਂਕਾਰ ਪੋਰਟਲ",
+        loginPageTitle: "ਯੂਜ਼ਰ ਲੌਗਇਨ ਅਤੇ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+        loginPageSub: "ਟ੍ਰੈਕਟਰ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, ਪਲੰਬਰ, ਮਕੈਨਿਕ ਅਤੇ ਪਾਣੀ ਦੇ ਟੈਂਕਰ ਤੇਜ਼ੀ ਨਾਲ ਬੁੱਕ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।",
+        tabLogin: "ਯੂਜ਼ਰ ਲੌਗਇਨ",
+        tabRegister: "ਨਵਾਂ ਯੂਜ਼ਰ ਰਜਿਸਟਰ",
+        labelLoginPhone: "ਰਜਿਸਟਰਡ ਮੋਬਾਈਲ ਨੰਬਰ",
+        placeholderMobile10: "10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ",
+        labelLoginPass: "ਪਾਸਵਰਡ / ਪਿੰਨ",
+        placeholderLoginPass: "ਆਪਣਾ ਪਾਸਵਰਡ ਜਾਂ 4 ਅੰਕਾਂ ਦਾ ਪਿੰਨ ਦਰਜ ਕਰੋ",
+        btnLoginSubmit: "VillBridge ਵਿੱਚ ਲੌਗਇਨ ਕਰੋ",
+        labelRegName: "ਪੂਰਾ ਨਾਮ",
+        placeholderRegName: "ਜਿਵੇਂ, ਰਮੇਸ਼ ਕੁਮਾਰ",
+        labelRegPhone: "ਮੋਬਾਈਲ ਨੰਬਰ",
+        placeholderRegPhone: "10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ",
+        labelRegVillage: "ਪਿੰਡ / ਪੰਚਾਇਤ",
+        placeholderRegVillage: "ਜਿਵੇਂ, ਰਾਮਗੜ੍ਹ",
+        labelRegType: "ਖਾਤੇ ਦੀ ਕਿਸਮ",
+        optFarmer: "ਕਿਸਾਨ / ਖੇਤ ਮਾਲਕ",
+        optHousehold: "ਪਿੰਡ ਦਾ ਪਰਿਵਾਰ",
+        optBusiness: "ਦੁਕਾਨ / ਛੋਟਾ ਕਾਰੋਬਾਰ",
+        labelRegPass: "ਪਾਸਵਰਡ / ਪਿੰਨ ਬਣਾਓ",
+        placeholderRegPass: "ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰ",
+        labelRegConfirm: "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+        placeholderRegConfirm: "ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਦਰਜ ਕਰੋ",
+        btnRegSubmit: "ਯੂਜ਼ਰ ਖਾਤਾ ਬਣਾਓ",
+        switchPrompt: "ਕੀ ਤੁਸੀਂ ਟ੍ਰੈਕਟਰ ਮਾਲਕ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, ਪਲੰਬਰ ਜਾਂ ਮਕੈਨਿਕ ਹੋ?",
+        switchLink: "ਸਰਵਿਸ ਮੈਨ ਵਜੋਂ ਰਜਿਸਟਰ ਕਰੋ",
+        hintPhoneValid: "✓ ਸਹੀ 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ",
+        hintPhoneNeed: "{n} ਹੋਰ ਅੰਕ ਲੋੜੀਂਦੇ ਹਨ",
+        hintPassGood: "✓ ਪਾਸਵਰਡ ਦੀ ਲੰਬਾਈ ਠੀਕ ਹੈ",
+        hintPassMin: "ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰ ਲੋੜੀਂਦੇ ਹਨ",
+        hintPassMatch: "✓ ਪਾਸਵਰਡ ਮੇਲ ਖਾਂਦੇ ਹਨ",
+        hintPassMismatch: "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ",
+        errLoginMissing: "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।",
+        errLoginInvalid: "ਗਲਤ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਪਾਸਵਰਡ।",
+        errRegInvalid: "ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ 10 ਅੰਕਾਂ ਦੇ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਮੇਲ ਖਾਂਦੇ ਪਾਸਵਰਡ (ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰ) ਨਾਲ ਸਾਰੇ ਖੇਤਰ ਭਰੋ।",
+        errRegExists: "ਮੋਬਾਈਲ ਨੰਬਰ ਪਹਿਲਾਂ ਹੀ ਰਜਿਸਟਰਡ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ।",
+        toastLangChanged: "ਭਾਸ਼ਾ ਬਦਲ ਕੇ {lang} ਕਰ ਦਿੱਤੀ ਗਈ"
+      }
+    };
+
+    let currentLang = "en";
+    const languageSelect = document.getElementById("languageSelect");
+    const toastContainer = document.getElementById("toastContainer");
 
     const loginTab = document.getElementById("pageLoginTab");
     const registerTab = document.getElementById("pageRegisterTab");
@@ -141,6 +594,85 @@
     const regConfirmHint = document.getElementById("pRegConfirmHint");
     const loginError = document.getElementById("pLoginError");
     const regError = document.getElementById("pRegError");
+
+    function getDict() {
+      return LOGIN_TRANSLATIONS[currentLang] || LOGIN_TRANSLATIONS.en;
+    }
+
+    function showToast(message) {
+      if (!toastContainer) return;
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    function updatePhoneHint(inputEl, hintEl) {
+      const dict = getDict();
+      const val = inputEl.value.replace(/\D/g, "");
+      inputEl.value = val;
+      if (!val) {
+        hintEl.textContent = "";
+        hintEl.className = "field-hint";
+      } else if (/^\d{10}$/.test(val)) {
+        hintEl.textContent = dict.hintPhoneValid;
+        hintEl.className = "field-hint valid";
+      } else {
+        hintEl.textContent = dict.hintPhoneNeed.replace("{n}", String(10 - val.length));
+        hintEl.className = "field-hint invalid";
+      }
+    }
+
+    function updatePasswordHints() {
+      const dict = getDict();
+      const p = regPass.value;
+      const c = regConfirm.value;
+      regPassHint.textContent = !p ? "" : p.length >= 4 ? dict.hintPassGood : dict.hintPassMin;
+      regPassHint.className = !p ? "field-hint" : p.length >= 4 ? "field-hint valid" : "field-hint invalid";
+      regConfirmHint.textContent = !c ? "" : p === c ? dict.hintPassMatch : dict.hintPassMismatch;
+      regConfirmHint.className = !c ? "field-hint" : p === c ? "field-hint valid" : "field-hint invalid";
+    }
+
+    function applyLoginLanguage(langCode) {
+      currentLang = LOGIN_TRANSLATIONS[langCode] ? langCode : "en";
+      localStorage.setItem(LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang;
+      if (languageSelect) {
+        languageSelect.value = currentLang;
+      }
+
+      const dict = getDict();
+      if (dict.pageTitle) {
+        document.title = dict.pageTitle;
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) {
+          el.placeholder = dict[key];
+        }
+      });
+
+      updatePhoneHint(loginPhone, loginPhoneHint);
+      updatePhoneHint(regPhone, regPhoneHint);
+      updatePasswordHints();
+    }
+
+    if (languageSelect) {
+      languageSelect.addEventListener("change", (e) => {
+        applyLoginLanguage(e.target.value);
+        const label = e.target.options[e.target.selectedIndex].text;
+        showToast(getDict().toastLangChanged.replace("{lang}", label));
+      });
+    }
 
     function switchTab(mode) {
       const isLogin = mode === "login";
@@ -161,37 +693,13 @@
       switchTab("register");
     }
 
-    function bindPhoneHint(inputEl, hintEl) {
-      inputEl.addEventListener("input", () => {
-        const val = inputEl.value.replace(/\D/g, "");
-        inputEl.value = val;
-        if (!val) {
-          hintEl.textContent = "";
-          hintEl.className = "field-hint";
-        } else if (/^\d{10}$/.test(val)) {
-          hintEl.textContent = "✓ Valid 10-digit mobile number";
-          hintEl.className = "field-hint valid";
-        } else {
-          hintEl.textContent = `${10 - val.length} more digit(s) needed`;
-          hintEl.className = "field-hint invalid";
-        }
-      });
-    }
-
-    bindPhoneHint(loginPhone, loginPhoneHint);
-    bindPhoneHint(regPhone, regPhoneHint);
-
-    function updatePasswordHints() {
-      const p = regPass.value;
-      const c = regConfirm.value;
-      regPassHint.textContent = !p ? "" : p.length >= 4 ? "✓ Password length looks good" : "Minimum 4 characters required";
-      regPassHint.className = !p ? "field-hint" : p.length >= 4 ? "field-hint valid" : "field-hint invalid";
-      regConfirmHint.textContent = !c ? "" : p === c ? "✓ Passwords match" : "Passwords do not match";
-      regConfirmHint.className = !c ? "field-hint" : p === c ? "field-hint valid" : "field-hint invalid";
-    }
+    loginPhone.addEventListener("input", () => updatePhoneHint(loginPhone, loginPhoneHint));
+    regPhone.addEventListener("input", () => updatePhoneHint(regPhone, regPhoneHint));
 
     regPass.addEventListener("input", updatePasswordHints);
     regConfirm.addEventListener("input", updatePasswordHints);
+
+    applyLoginLanguage(localStorage.getItem(LANG_KEY) || "en");
 
     function getUsers() {
       try {
@@ -228,18 +736,19 @@
 
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      const dict = getDict();
       const phone = loginPhone.value.trim();
       const password = document.getElementById("pLoginPassword").value;
 
       if (!/^\d{10}$/.test(phone) || !password) {
-        loginError.textContent = "Please enter your 10-digit mobile number and password.";
+        loginError.textContent = dict.errLoginMissing;
         loginError.hidden = false;
         return;
       }
 
       const user = getUsers().find((u) => u.phone === phone && u.password === password);
       if (!user) {
-        loginError.textContent = "Invalid mobile number or password.";
+        loginError.textContent = dict.errLoginInvalid;
         loginError.hidden = false;
         return;
       }
@@ -261,6 +770,7 @@
 
     registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      const dict = getDict();
       const name = document.getElementById("pRegName").value.trim();
       const phone = regPhone.value.trim();
       const village = document.getElementById("pRegVillage").value.trim();
@@ -269,14 +779,14 @@
       const confirm = regConfirm.value;
 
       if (!name || !/^\d{10}$/.test(phone) || !village || password.length < 4 || password !== confirm) {
-        regError.textContent = "Please fill all fields with a valid 10-digit mobile number and matching password (min 4 chars).";
+        regError.textContent = dict.errRegInvalid;
         regError.hidden = false;
         return;
       }
 
       const users = getUsers();
       if (users.some((u) => u.phone === phone)) {
-        regError.textContent = "Mobile number is already registered. Please login.";
+        regError.textContent = dict.errRegExists;
         regError.hidden = false;
         return;
       }
