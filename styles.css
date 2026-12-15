@@ -1754,6 +1754,98 @@ textarea:focus-visible,
   }
 }
 
+/* User login page responsive layout */
+@media (max-width: 640px) {
+  .site-header:has(+ .login-portrait-shell) .header-inner {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .site-header:has(+ .login-portrait-shell) .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .login-portrait-shell {
+    min-height: calc(100svh - 70px);
+    padding: 28px 16px 40px;
+    align-items: flex-start;
+  }
+
+  .page-card.login-portrait-card,
+  .page-card.login-portrait-card.login-portrait-card--register {
+    width: min(100%, 495px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header:has(+ .login-portrait-shell) .container {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .site-header:has(+ .login-portrait-shell) .header-actions {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .site-header:has(+ .login-portrait-shell) .header-actions .btn {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.76rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .site-header:has(+ .login-portrait-shell) .lang-select-wrap {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+
+  .page-card.login-portrait-card,
+  .page-card.login-portrait-card.login-portrait-card--register {
+    padding: 24px 16px 20px;
+    border-radius: 20px;
+  }
+
+  .page-card.login-portrait-card h1 {
+    font-size: clamp(1.35rem, 7vw, 1.65rem);
+  }
+
+  .page-card.login-portrait-card .auth-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .page-card.login-portrait-card .auth-tab {
+    padding: 6px 4px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .login-portrait-shell {
+    min-height: auto;
+    align-items: flex-start;
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+
+  .page-card.login-portrait-card,
+  .page-card.login-portrait-card.login-portrait-card--register {
+    min-height: 0;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+}
+
 /* Service Man Dashboard — Glassy Portrait Cards */
 .dashboard-shell {
   position: relative;
